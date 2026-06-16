@@ -1,0 +1,2069 @@
+cat > /mnt/user-data/outputs/DEII_Question_Bank_EN.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEII — Question Bank (English)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+:root {
+  --bg:#F0EDE8; --surface:#FFFFFF; --border:#DDD8CF;
+  --text:#1A1814; --muted:#7A7265; --accent:#2B5BE0;
+  --accent-bg:#EBF0FD; --correct:#1A6B3A; --correct-bg:#EAF5EE;
+  --wrong:#C0392B; --wrong-bg:#FDECEC; --warn:#B8860B; --warn-bg:#FEF9E3;
+  --t1:#2B5BE0; --t2:#7B3FBF; --t3:#C04A00; --t4:#0B7A68;
+  --t5:#A0255A; --t6:#2D6B1A; --t7:#1A5080; --t8:#7A6000;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.header{background:var(--text);color:#fff;padding:1rem 1.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.header-title{font-size:1.1rem;font-weight:700;letter-spacing:-0.02em}
+.header-sub{font-size:.8rem;opacity:.55;margin-top:.1rem}
+.header-right{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.score-pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:.3rem .8rem;font-size:.8rem;font-weight:600}
+.score-pill span{opacity:.6;font-weight:400}
+.tabs{background:var(--surface);border-bottom:1px solid var(--border);padding:.6rem 1.5rem;display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.tab{padding:.35rem .85rem;border-radius:20px;font-size:.8rem;font-weight:500;cursor:pointer;border:1px solid transparent;transition:.15s;background:none;font-family:inherit;color:var(--muted)}
+.tab:hover{background:var(--bg)}
+.tab.on{background:var(--text);color:#fff;border-color:var(--text)}
+.tab-sep{width:1px;height:18px;background:var(--border);margin:0 .2rem}
+.search-wrap{margin-left:auto}
+.search-wrap input{padding:.35rem .8rem;border:1px solid var(--border);border-radius:20px;font-family:inherit;font-size:.82rem;background:var(--surface);width:200px;outline:none}
+.search-wrap input:focus{border-color:var(--accent)}
+.layout{display:flex;height:calc(100vh - 96px);overflow:hidden}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:1rem .75rem;overflow-y:auto;height:100%}
+.sidebar-title{font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.6rem;padding:0 .4rem}
+.sitem{display:flex;align-items:center;gap:.5rem;width:100%;padding:.45rem .6rem;border:none;background:none;border-radius:5px;cursor:pointer;font-family:inherit;font-size:.8rem;text-align:left;color:var(--text);transition:.12s;line-height:1.3}
+.sitem:hover{background:var(--bg)}
+.sitem.on{background:var(--accent-bg);color:var(--accent);font-weight:600}
+.sdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.scount{margin-left:auto;font-size:.7rem;color:var(--muted);background:var(--bg);padding:1px 6px;border-radius:8px;flex-shrink:0}
+.sitem.on .scount{background:var(--accent);color:#fff}
+.content-wrap{flex:1;display:flex;flex-direction:column;min-width:0;overflow-y:auto}
+.content{flex:1;padding:0 1.5rem 1.5rem;max-width:820px;width:100%}
+.modebar{display:flex;gap:.5rem;padding:1rem 1.5rem .75rem;align-items:center;flex-wrap:wrap;background:var(--bg);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+.mbtn{padding:.4rem 1rem;border-radius:5px;border:1px solid var(--border);background:var(--surface);font-family:inherit;font-size:.82rem;cursor:pointer;font-weight:500;color:var(--text);transition:.12s}
+.mbtn:hover{border-color:var(--accent);color:var(--accent)}
+.mbtn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.mbtn.danger{border-color:#ddd;color:var(--muted)}
+.mbtn.danger:hover{border-color:var(--wrong);color:var(--wrong)}
+.mbtn.warning{background:#fff8e1;border-color:#f0c040;color:var(--warn)}
+.mstat{margin-left:auto;font-size:.78rem;color:var(--muted)}
+.mstat strong{color:var(--text)}
+.topic-hdr{display:flex;align-items:center;gap:.7rem;margin-bottom:.8rem;padding-bottom:.5rem;border-bottom:2px solid var(--border)}
+.topic-hdr h2{font-size:1rem;font-weight:700}
+.topic-badge{padding:2px 10px;border-radius:10px;font-size:.72rem;font-weight:700}
+.topic-section{margin-bottom:2rem}
+.qcard{background:var(--surface);border:1px solid var(--border);border-radius:8px;margin-bottom:.75rem;overflow:hidden;transition:box-shadow .15s}
+.qcard:hover{box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.qcard-head{padding:.85rem 1rem .6rem;display:flex;gap:.6rem;align-items:flex-start}
+.qnum{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted);flex-shrink:0;margin-top:2px;min-width:36px}
+.qtext{font-size:.88rem;font-weight:500;flex:1;line-height:1.5}
+.ymeta{display:flex;gap:.35rem;align-items:center;flex-shrink:0}
+.ytag{font-size:.67rem;padding:2px 7px;border-radius:8px;background:var(--bg);color:var(--muted);border:1px solid var(--border);font-weight:500;white-space:nowrap}
+.qcard-opts{padding:0 1rem .9rem 3rem;display:flex;flex-direction:column;gap:.4rem}
+.opt{display:flex;gap:.55rem;padding:.55rem .75rem;border-radius:5px;border:1.5px solid var(--border);cursor:pointer;transition:.12s;align-items:flex-start;background:var(--surface)}
+.opt:hover:not(.answered){background:var(--bg);border-color:#bbb}
+.opt-letter{font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:700;color:var(--muted);flex-shrink:0;min-width:18px;margin-top:1px}
+.opt-text{font-size:.84rem;line-height:1.45}
+.opt.correct{background:var(--correct-bg);border-color:var(--correct)}
+.opt.correct .opt-letter{color:var(--correct)}
+.opt.wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.opt.wrong .opt-letter{color:var(--wrong)}
+.opt.show-correct{background:var(--correct-bg);border-color:var(--correct);opacity:.85}
+.opt.show-correct .opt-letter{color:var(--correct)}
+.expl{margin:.1rem 1rem .85rem 3rem;padding:.55rem .75rem;background:#F5F3FF;border-left:3px solid var(--accent);border-radius:0 5px 5px 0;font-size:.8rem;color:#2a3066;line-height:1.5;display:none}
+.expl.show{display:block}
+.expl-head{font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);font-weight:700;margin-bottom:.25rem}
+.empty{padding:3rem;text-align:center;color:var(--muted);font-style:italic}
+.review-banner{background:var(--warn-bg);border:1px solid #e8c840;border-radius:6px;padding:.7rem 1rem;margin-bottom:1rem;font-size:.84rem;color:var(--warn);display:flex;align-items:center;gap:.6rem}
+.review-banner strong{color:#7A5800}
+.progress-bar-wrap{height:3px;background:var(--border);border-radius:2px;margin-bottom:1rem;margin-top:.25rem}
+.progress-bar{height:100%;background:var(--accent);border-radius:2px;transition:width .4s}
+@media(max-width:680px){
+  .sidebar{display:none}
+  .content{padding:.85rem}
+  .modebar{padding:.7rem .85rem}
+  .qcard-opts{padding:0 .7rem .8rem .7rem}
+  .expl{margin:.1rem .7rem .8rem .7rem}
+  .qnum{display:none}
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <div>
+    <div class="header-title">Question Bank · SEII</div>
+    <div class="header-sub">Strategic Management II · Exams 2014–2023</div>
+  </div>
+  <div class="header-right">
+    <div class="score-pill" id="score-pill">
+      <span>Correct: </span><span id="sp-ok">0</span>/<span id="sp-tot">0</span>
+    </div>
+    <div class="score-pill" id="err-pill" style="background:rgba(192,57,43,.15);border-color:rgba(192,57,43,.3)">
+      <span>Wrong: </span><span id="sp-err">0</span>
+    </div>
+  </div>
+</div>
+
+<div class="tabs" id="tabs">
+  <button class="tab on" data-year="all">All</button>
+  <button class="tab" data-year="2014">2014</button>
+  <button class="tab" data-year="2015">2015</button>
+  <button class="tab" data-year="2016">2016</button>
+  <button class="tab" data-year="2017">2017</button>
+  <button class="tab" data-year="2019">2019</button>
+  <button class="tab" data-year="2020">2020</button>
+  <button class="tab" data-year="2021">2021</button>
+  <button class="tab" data-year="2023">2023</button>
+  <span class="tab-sep"></span>
+  <div class="search-wrap"><input type="text" id="search" placeholder="🔍 Search…"></div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="content-wrap">
+    <div class="modebar" id="modebar">
+      <button class="mbtn on" data-mode="browse" onclick="setMode('browse')">📚 All questions</button>
+      <button class="mbtn warning" data-mode="review" onclick="setMode('review')">🔁 Review mistakes</button>
+      <button class="mbtn danger" onclick="resetAll()">↺ Reset</button>
+      <span class="mstat" id="mstat"></span>
+    </div>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<script>
+const T = [
+  {id:'t1',n:1,title:'Development Directions',c:'#2B5BE0',bg:'#EBF0FD'},
+  {id:'t2',n:2,title:'Managing Diversified Companies',c:'#7B3FBF',bg:'#F3ECFD'},
+  {id:'t3',n:3,title:'Mergers & Acquisitions',c:'#C04A00',bg:'#FEF0E6'},
+  {id:'t4',n:4,title:'Cooperation & Alliances',c:'#0B7A68',bg:'#E3F5F2'},
+  {id:'t5',n:5,title:'Internationalisation Strategy',c:'#A0255A',bg:'#FDECF3'},
+  {id:'t6',n:6,title:'Evaluation & Implementation',c:'#2D6B1A',bg:'#EAF5E3'},
+  {id:'t7',n:7,title:'Organisational Support',c:'#1A5080',bg:'#E3EEF8'},
+  {id:'t8',n:8,title:'Strategic Planning & Control',c:'#7A6000',bg:'#FEF9E3'},
+];
+
+const Q = [
+/* ── TOPIC 1 ── */
+{id:'q001',t:'t1',yr:'2016J',q:'Identify the TRUE statement regarding the concepts of company growth and development.',
+ a:'Creating value in a company requires growth.',
+ b:'Companies that shrink always create value.',
+ c:'Value can be created in a company without growing or shrinking.',
+ ans:'c',
+ expl:'Growth is neither a necessary nor sufficient condition for value creation. Value can be created by growing, shrinking, or remaining the same size.'},
+
+{id:'q002',t:'t1',yr:'2014',q:'Identify the TRUE statement. Company growth and value creation:',
+ a:'Company growth is a necessary and sufficient condition for value creation.',
+ b:'Company growth is a necessary but not sufficient condition. If shareholder and manager objectives diverge, growth may lead to objectives other than value creation.',
+ c:'Both options a) and b) are false.',
+ ans:'c',
+ expl:'Growth is neither necessary nor sufficient for value creation.'},
+
+{id:'q003',t:'t1',yr:'2017',q:'Identify the TRUE statement. Business development strategies and value creation:',
+ a:'Business development strategies can create value with or without growth.',
+ b:'Growth is a necessary, though not sufficient, condition for value creation.',
+ c:'Both options a) and b) are true.',
+ ans:'a',
+ expl:'Value can be created with any development strategy, not only through growth.'},
+
+{id:'q004',t:'t1',yr:'2019J',q:'Regarding company growth and development:',
+ a:'Development is a broader concept than growth, as it involves modifying both qualitative and quantitative variables.',
+ b:'All corporate development strategies involve modifying the field of activity.',
+ c:'The objective of all development strategies is to increase the size of the company.',
+ ans:'a',
+ expl:'Development includes qualitative changes beyond just quantitative ones. Consolidation, for example, does not modify the field of activity.'},
+
+{id:'q005',t:'t1',yr:'2016J',q:'The LEAST attractive strategy a company can adopt to exit one of its businesses is:',
+ a:'The harvest strategy.',
+ b:'The divestment (sale) strategy.',
+ c:'The winding-up (liquidation) strategy.',
+ ans:'c',
+ expl:'Liquidation means shutting down without recovering value. Divestment (sale) is most attractive because a market price is obtained. The harvest strategy also generates short-term income.'},
+
+{id:'q006',t:'t1',yr:'2017',q:'Differences in the optimal scale between the different stages of the complete production cycle of a good would suggest:',
+ a:'Integrating those stages into a single organisation.',
+ b:'That diversification is the most appropriate development direction.',
+ c:'Both options a) and b) are false.',
+ ans:'c',
+ expl:'Differences in optimal scale between stages are an argument AGAINST vertical integration (it would be inefficient), not in favour of it.'},
+
+{id:'q007',t:'t1',yr:'2019Jun',q:'The existence of differences in the optimal operating scale between different stages of the complete production cycle of a good:',
+ a:'In general, such differences would suggest integrating those stages into a single organisation.',
+ b:'Such differences should be interpreted as a transaction cost.',
+ c:'Both options a) and b) are false.',
+ ans:'c',
+ expl:'They represent a coordination cost between stages (not a transaction cost) and generate inefficiency in vertical integration.'},
+
+{id:'q008',t:'t1',yr:'2016J',q:'Regarding vertical integration as a development direction, identify the TRUE statement:',
+ a:'Vertical integration (VI) should be considered a development method rather than a strategy in itself, just like cooperation.',
+ b:'VI could be considered a particular case of diversification — the latter being a less drastic but more risky strategy than expansion.',
+ c:'None of the above options is correct.',
+ ans:'c',
+ expl:'VI does eliminate transaction costs (true), but it is a development direction, not just a method. And diversification is MORE drastic and MORE risky than expansion.'},
+
+{id:'q009',t:'t1',yr:'2019Jul',q:'Regarding the vertical integration strategy as a development direction, identify the TRUE statement:',
+ a:'In some cases it may be appropriate to carry out a process of vertical disintegration, as in the automotive industry.',
+ b:'Among the main advantages is the elimination of industry exit barriers.',
+ c:'Among the main risks is the appearance of transaction costs.',
+ ans:'a',
+ expl:'The automotive industry has evolved towards supplier parks (vertical disintegration). VI RAISES exit barriers and REDUCES transaction costs.'},
+
+{id:'q010',t:'t1',yr:'2016J',q:'Which advantages of vertical integration could explain why a company doubled its sales after creating its own distribution arm?',
+ a:'Profitability improvements through cost reduction.',
+ b:'Strategic advantages that improved its competitive position.',
+ c:'Either of the two previous answers could be correct.',
+ ans:'c',
+ expl:'Both cost advantages and strategic advantages are valid reasons for forward vertical integration.'},
+
+{id:'q011',t:'t1',yr:'2019Jul',q:'Identify the FALSE statement about the business restructuring strategy:',
+ a:'A restructuring strategy does not necessarily involve only divestment operations.',
+ b:'Restructuring aims to improve profitability and create value.',
+ c:'The business repair (sanitation) option is necessary when there are no real possibilities of recovering profitability.',
+ ans:'c',
+ expl:'If there are no possibilities of recovering profitability, the correct option is ABANDONMENT (divestment or liquidation), not sanitation/repair.'},
+
+{id:'q012',t:'t1',yr:'2019Jul',q:'Identify the FALSE statement regarding development strategies:',
+ a:'In expansion, the company always grows while maintaining its position in at least one traditional dimension.',
+ b:'One of the risks of market penetration is that the company becomes very dependent on the competitive environment.',
+ c:'In highly dynamic technology industries, a product development strategy makes no sense, since innovations constantly become obsolete.',
+ ans:'c',
+ expl:'Precisely in dynamic industries, a product development strategy is VERY appropriate, as companies must constantly innovate with short product life cycles.'},
+
+{id:'q013',t:'t1',yr:'2020',q:'The external development method (M&A), at the macroeconomic level:',
+ a:'Implies growth for the company and an increase in aggregate production and real investment.',
+ b:'Implies growth for the company and an increase in aggregate production, but not in real investment.',
+ c:'Implies growth for the company but does not result in an increase in aggregate production or real investment.',
+ ans:'c',
+ expl:'External development acquires already-existing capacity. Macroeconomically it is a transfer of ownership, not new production or new real investment.'},
+
+{id:'q014',t:'t1',yr:'2020',q:'Regarding portfolio restructuring, identify the correct answer:',
+ a:'It inevitably leads to a reduction in the size of the company.',
+ b:'It never involves a modification of the company\'s field of activity.',
+ c:'It may involve changes in the diversification strategy through concentration or de-concentration strategies.',
+ ans:'c',
+ expl:'Restructuring can involve both concentration (mergers) and de-concentration (spin-offs), and may or may not reduce the company\'s size.'},
+
+/* ── TOPIC 2 ── */
+{id:'q101',t:'t2',yr:'2016J',q:'The definition of SBUs to delimit competitive strategy in each type of activity — with which definitional approach is this associated?',
+ a:'The approach in which the organisational support structure on which strategy is developed is what matters.',
+ b:'The approach in which SBUs are considered as planning units.',
+ c:'The SBU definition approach that can be called "strategy implementation".',
+ ans:'b',
+ expl:'For strategy formulation, SBUs are strategic planning units. For implementation, they are organisational units.'},
+
+{id:'q102',t:'t2',yr:'2016J',q:'What can happen when a diversified company defines very large SBUs?',
+ a:'They may have problems being independent from one another.',
+ b:'It may be difficult to formulate a common competitive strategy within each SBU.',
+ c:'The SBUs cannot serve as a support for implementing competitive strategies.',
+ ans:'b',
+ expl:'Very large SBUs cover very different businesses, making it difficult to have a coherent competitive strategy for the whole SBU.'},
+
+{id:'q103',t:'t2',yr:'2017',q:'In diversified companies, defining a large number of relatively small SBUs could:',
+ a:'Cause organisational problems, although these could be resolved by adding a new hierarchical level.',
+ b:'Make it difficult to formulate competitive-level strategies.',
+ c:'Both options a) and b) are true.',
+ ans:'a',
+ expl:'Many small SBUs generate control and organisation problems solvable by adding an intermediate hierarchical level. It does not necessarily make competitive formulation more difficult.'},
+
+{id:'q104',t:'t2',yr:'2016J',q:'Which of the ways in which the head office creates value is associated with the design of a results control and audit system for each SBU?',
+ a:'Individual influence on each business.',
+ b:'Provision of central services and functions.',
+ c:'None of the above options is correct.',
+ ans:'a',
+ expl:'Designing control and audit systems individually for each SBU is a form of individual influence on each business.'},
+
+{id:'q105',t:'t2',yr:'2016Jun',q:'Which of the statements about diversification is NOT correct?',
+ a:'When diversification costs escalate, this strategy can destroy value.',
+ b:'When diversification costs escalate, this strategy may fail to create value.',
+ c:'The head office always needs to foster interrelationships between the different businesses to create value through diversification.',
+ ans:'c',
+ expl:'The head office can also create value by individually influencing each business, providing central services, or corporate development, without needing to foster interrelationships.'},
+
+{id:'q106',t:'t2',yr:'2015',q:'In related diversification strategies:',
+ a:'One of the main reasons is the reduction of business risk.',
+ b:'The existence of a dominant logic is necessary for the success of this strategy.',
+ c:'One of the main risks is the dispersion of interests between businesses.',
+ ans:'b',
+ expl:'Related diversification requires a dominant logic so that businesses coherently share resources and capabilities.'},
+
+{id:'q107',t:'t2',yr:'2014',q:'What hypotheses are supported by empirical studies on diversification and its impact on profitability?',
+ a:'That diversified companies are more profitable than specialised ones, due to synergies.',
+ b:'That specialised companies are more profitable than diversified ones, due to associated costs.',
+ c:'That results tend to improve when a company moves from a single business towards related diversification.',
+ ans:'c',
+ expl:'Empirical studies show an inverted-U relationship: related diversification improves results vs. a single business, but unrelated diversification worsens them.'},
+
+{id:'q108',t:'t2',yr:'2016Jun',q:'Which of the basic models of managing diversified companies is based on the belief that SBUs know their own characteristics best and can therefore make the best decisions?',
+ a:'The strategic control model.',
+ b:'The strategic planning model (seeking competitive advantage and global strategies).',
+ c:'None of the above options is correct.',
+ ans:'c',
+ expl:'The model described is FINANCIAL CONTROL: the head office trusts each SBU to manage its own business and only controls financial results.'},
+
+{id:'q109',t:'t2',yr:'2020',q:'Which of the basic management models for diversified companies is based on SBUs knowing their own characteristics and environment best?',
+ a:'The strategic planning model.',
+ b:'None of the other answers is correct.',
+ c:'The financial control model.',
+ ans:'c',
+ expl:'Financial control: relatively low participation of the head office in strategic decisions; strict financial control.'},
+
+{id:'q110',t:'t2',yr:'2017',q:'In which management model for diversified companies can the head office allow SBUs to show poor financial results?',
+ a:'In the financial control model.',
+ b:'In the strategic planning model.',
+ c:'In the strategic control model.',
+ ans:'b',
+ expl:'Strategic planning prioritises achieving long-term strategy over short-term financial results. An SBU may show poor short-term results if it is moving in the right strategic direction.'},
+
+{id:'q111',t:'t2',yr:'2019Jun',q:'Identify the TRUE statement about the financial control model. The role of the head office in SBU strategic planning is:',
+ a:'Decisive.',
+ b:'Complementary.',
+ c:'Nil.',
+ ans:'c',
+ expl:'In the financial control model, each SBU is autonomous in its strategic decisions. The head office only sets financial targets.'},
+
+{id:'q112',t:'t2',yr:'2019Jul',q:'Which management model is most closely associated with the business portfolio restructuring strategy?',
+ a:'The holding.',
+ b:'The corporation.',
+ c:'None of the above statements is correct.',
+ ans:'c',
+ expl:'Restructuring is more associated with the industrial corporation, but it does not fit perfectly either. The holding is more passive.'},
+
+{id:'q113',t:'t2',yr:'2019Jul',q:'The role of the corporate centre in the strategic planning model. Identify the correct statement:',
+ a:'It sets common short-term objectives for SBUs.',
+ b:'The control model used is strict strategic control.',
+ c:'This model is appropriate when there is the possibility of exploiting synergies between SBUs.',
+ ans:'c',
+ expl:'The strategic planning model is appropriate when exploitable synergies exist between SBUs. Objectives are long-term and control is flexible strategic control.'},
+
+{id:'q114',t:'t2',yr:'2020',q:'Business groups that follow management models similar to strategic control are called:',
+ a:'Corporations.',
+ b:'Holdings.',
+ c:'Franchises.',
+ ans:'a',
+ expl:'Corporations apply the strategic control model. Holdings follow the financial control model.'},
+
+{id:'q115',t:'t2',yr:'2019Jul',q:'Identify the TRUE statement about portfolio matrices as an analytical technique:',
+ a:'In the GE/McKinsey matrix, the shaded area of the circle measures the market share of each business in its industry.',
+ b:'In the strategic organic matrix, both axes are measured using simple variables.',
+ c:'In the BCG matrix, "star" businesses do not require heavy investment.',
+ ans:'a',
+ expl:'In the GE/McKinsey matrix, the shaded portion = market share. The strategic organic variables are complex (maturity degree and attractiveness). Star businesses DO require heavy investment.'},
+
+{id:'q116',t:'t2',yr:'2020',q:'In portfolio matrix techniques, identify the CORRECT statement:',
+ a:'In the strategic organic matrix, both axes are measured using simple variables.',
+ b:'In the BCG matrix, "star" businesses do not require heavy investment.',
+ c:'In the GE/McKinsey matrix, the shaded area of the circle measures the market share of each business in its industry.',
+ ans:'c',
+ expl:'The shaded area in the GE/McKinsey = market share. The strategic organic variables are complex. Star businesses do require investment.'},
+
+/* ── TOPIC 3 ── */
+{id:'q201',t:'t3',yr:'2015',q:'Identify the FALSE statement about company concentration processes:',
+ a:'Normally, in a merger between companies, at least one of the companies loses its legal personality.',
+ b:'The acquired company only needs to be valued if part of the price is paid in shares.',
+ c:'In a merger by partial asset contribution, it is possible that none of the participating companies loses its legal independence.',
+ ans:'b',
+ expl:'In mergers, BOTH participating companies are valued, regardless of the form of payment (shares or cash).'},
+
+{id:'q202',t:'t3',yr:'2016J',q:'Company A contributes its entire assets to two new companies B and C, and ceases to exist. This is:',
+ a:'A merger by partial asset contribution.',
+ b:'A demerger and merger process.',
+ c:'None of the above statements is correct.',
+ ans:'c',
+ expl:'This is a PURE SPIN-OFF (escisión pura): A contributes ALL its assets to two new companies and disappears.'},
+
+{id:'q203',t:'t3',yr:'2019Jul',q:'Company A contributes its entire assets to two new companies B and C and ceases to exist. This is:',
+ a:'A merger by partial asset contribution.',
+ b:'A demerger and merger process.',
+ c:'None of the above statements is correct.',
+ ans:'c',
+ expl:'This is a pure spin-off: A contributes the totality of its assets to two new companies and disappears.'},
+
+{id:'q204',t:'t3',yr:'2016J',q:'ZAGALERÍA has existed for over 100 years and has participated in various external growth operations. Which type can we be sure it has NOT used?',
+ a:'Merger by partial asset contribution.',
+ b:'Merger by absorption.',
+ c:'Pure merger.',
+ ans:'c',
+ expl:'In a pure merger, ZAGALERÍA would have disappeared. Since it continues to exist over 100 years later, it has not carried out a pure merger.'},
+
+{id:'q205',t:'t3',yr:'2016J',q:'A company needs to source a component and wants to create a joint venture with a direct competitor to manufacture it. The cooperation agreement and the joint venture:',
+ a:'The cooperation agreement would be of an equity type.',
+ b:'The joint venture created would be of a vertical type.',
+ c:'Both options a) and b) are correct.',
+ ans:'a',
+ expl:'It is an equity agreement (a joint company is created with shared capital). The JV is HORIZONTAL COMPETITIVE (the partners are direct competitors), NOT vertical.'},
+
+{id:'q206',t:'t3',yr:'2016J',q:'What is a Management Buy-Out (MBO)?',
+ a:'It is a type of cooperation agreement or strategic alliance.',
+ b:'It is a type of leveraged buy-out.',
+ c:'Both options a) and b) are correct.',
+ ans:'b',
+ expl:'An MBO (Management Buy-Out) is a leveraged buy-out in which the company\'s own managers acquire the company through financial leverage.'},
+
+{id:'q207',t:'t3',yr:'2019Jul',q:'What is a Management Buy-Out (MBO)?',
+ a:'It is a particular type of cooperation agreement or strategic alliance.',
+ b:'It is a type of leveraged buy-out.',
+ c:'Both options a) and b) are correct.',
+ ans:'b',
+ expl:'An MBO is a leveraged buy-out carried out by the company\'s own managers.'},
+
+{id:'q208',t:'t3',yr:'2020',q:'Regarding forms of financing company purchase processes:',
+ a:'An LBO (Leveraged Buyout) involves a share exchange between owners and managers.',
+ b:'An MBO (Management Buyout) reduces the conflict of interests between owners and managers.',
+ c:'An LBO involves the issuance of bonds by the company making the purchase offer.',
+ ans:'b',
+ expl:'An MBO aligns interests by converting managers into owners. An LBO is financial leverage (debt), not a share exchange.'},
+
+{id:'q209',t:'t3',yr:'2015',q:'Antena 3 agreed to merge with La Sexta. The entirety of La Sexta\'s assets would pass to Antena 3, with La Sexta\'s legal personality consequently being extinguished. It is clear that:',
+ a:'This would be a company acquisition.',
+ b:'This is a merger.',
+ c:'One would first consider a cooperation agreement.',
+ ans:'b',
+ expl:'Specifically this is a merger by absorption: Antena 3 absorbs La Sexta, which disappears as a legal entity.'},
+
+{id:'q210',t:'t3',yr:'2014',q:'MARMOSA has contributed part of its assets to GRANINSA. GRANINSA is now larger (economies of scale) and MARMOSA is more agile (smaller size). This is:',
+ a:'A segregation in the case of MARMOSA.',
+ b:'A merger by partial asset contribution.',
+ c:'Both previous answers are correct.',
+ ans:'b',
+ expl:'Merger by partial asset contribution: MARMOSA contributes part of its assets to GRANINSA (which already existed). MARMOSA continues to exist with a smaller size.'},
+
+{id:'q211',t:'t3',yr:'2017',q:'Nutrexpa disappeared to give way to Adam Foods and Idilia Foods, with businesses divided between them. This is:',
+ a:'A merger by partial asset contribution.',
+ b:'A segregation.',
+ c:'A spin-off (demerger).',
+ ans:'c',
+ expl:'This is a spin-off: Nutrexpa (the original company) disappears and two new companies are created with its divided assets.'},
+
+{id:'q212',t:'t3',yr:'2016Jun',q:'After the merger of X and Z a year ago creating XYZ, the new company has failed to exploit synergies. What factors could be behind this?',
+ a:'There are clearly productive integration problems.',
+ b:'The above is correct, but it may also be due to organisational and cultural integration problems.',
+ c:'Neither of the two previous answers is correct.',
+ ans:'b',
+ expl:'Post-merger problems are usually related to productive, organisational AND cultural integration. Typically several types concur.'},
+
+{id:'q213',t:'t3',yr:'2015Jun',q:'The agreement by the Martín Codax winery with a Californian company for the exclusive distribution of its wines in the US can be considered:',
+ a:'Indirect export.',
+ b:'Direct export.',
+ c:'A contractual licensing agreement.',
+ ans:'a',
+ expl:'Exclusive distribution through an independent Californian intermediary is indirect export (external intermediaries are used).'},
+
+/* ── TOPIC 4 ── */
+{id:'q301',t:'t4',yr:'2016J',q:'Why is an export consortium a "soft form" of business groups?',
+ a:'Because it does not fulfil the characteristic of unified management.',
+ b:'Because it has no value creation project.',
+ c:'Because in a consortium there is no union of companies.',
+ ans:'a',
+ expl:'In a consortium, each company continues to be managed autonomously. There is no unified management (unified administration).'},
+
+{id:'q302',t:'t4',yr:'2016J',q:'Cooperation, compared with internal growth, implies:',
+ a:'Fewer integration problems and a more irreversible commitment.',
+ b:'Longer-lasting relationships and greater stability.',
+ c:'That each partner can focus on managing the key activities it dominates.',
+ ans:'c',
+ expl:'Cooperation implies a MORE REVERSIBLE commitment (not irreversible) and tends to be shorter-lasting. The key advantage is specialisation.'},
+
+{id:'q303',t:'t4',yr:'2017',q:'Cooperation, compared with external growth (M&A), implies:',
+ a:'Fewer integration problems and a less irreversible commitment.',
+ b:'Longer-lasting relationships and greater stability.',
+ c:'That each partner can focus on the key activities it dominates.',
+ ans:'a',
+ expl:'Cooperation vs M&A implies fewer integration problems and a less irreversible (more flexible and reversible) commitment.'},
+
+{id:'q304',t:'t4',yr:'2016Jun',q:'What aspects should be assessed to determine that cooperation is the most efficient way to organise economic activities?',
+ a:'Internal costs and external costs.',
+ b:'Internal production costs and external transaction costs.',
+ c:'External production costs and transaction costs.',
+ ans:'c',
+ expl:'Cooperation is efficient when the internal production cost > external production cost + transaction costs.'},
+
+{id:'q305',t:'t4',yr:'2015',q:'ALLIANZ and Volkswagen Financial Services created a public limited company to collaborate on car insurance. Volkswagen Financial Services holds 51% of the capital:',
+ a:'ALLIANZ uses the alliances route; Volkswagen Financial Services uses external growth.',
+ b:'Both companies use the joint growth/alliances route. The agreement is of an equity type.',
+ c:'None of the above statements is correct.',
+ ans:'b',
+ expl:'They are creating a Joint Venture (intermediate development = equity alliance). Even though VW has a majority (51%), it remains a JV.'},
+
+{id:'q306',t:'t4',yr:'2015',q:'Can a joint venture be created where one of the founding firms holds a majority position in the capital?',
+ a:'Yes, but only when the majority firm is a local partner.',
+ b:'No, never.',
+ c:'Yes, it is always possible.',
+ ans:'c',
+ expl:'A majority JV (50+1%) is perfectly possible. What defines it as a JV is the creation of a new entity with participation from several partners.'},
+
+{id:'q307',t:'t4',yr:'2016Jun',q:'Can a joint venture be created where one of the firms holds a majority position in the capital?',
+ a:'Yes.',
+ b:'No. In that case it would no longer be considered as such.',
+ c:'It depends. Yes if it is a local partner.',
+ ans:'a',
+ expl:'A JV can be majority-controlled (majority JV). What defines it is the creation of a new entity with at least two partners holding stakes.'},
+
+{id:'q308',t:'t4',yr:'2015',q:'Classify the agreements: A. Consortium / B. Minority shareholding in a supplier\'s capital / C. Spin-off, with the criteria: I. Equity agreement / II. Contractual agreement / III. Vertical agreement.',
+ a:'A-I, B-III, C-II',
+ b:'A-II, B-III, C-I',
+ c:'A-III, B-II, C-I',
+ ans:'b',
+ expl:'Consortium = contractual (II). Minority stake in supplier = equity vertical (III). Spin-off = equity (I).'},
+
+{id:'q309',t:'t4',yr:'2016Jun',q:'Which combination is NOT correct? A. Consortium / B. Minority shareholding in supplier capital / C. Joint venture; I. Equity / II. Contractual / III. Vertical.',
+ a:'A-II, B-III, C-I',
+ b:'A-II, B-II, C-I',
+ c:'A-II, B-I, C-I',
+ ans:'b',
+ expl:'A minority shareholding in a supplier\'s capital is always equity (there is a share exchange), never contractual. Therefore A-II, B-II, C-I is the INCORRECT combination.'},
+
+{id:'q310',t:'t4',yr:'2017',q:'Which combination is correct? A. Consortium / B. Minority shareholding in partner capital / C. Joint venture; I. Equity / II. Contractual / III. Horizontal.',
+ a:'A-III, B-I, C-II',
+ b:'A-I, B-II, C-III',
+ c:'A-II, B-III, C-I',
+ ans:'c',
+ expl:'Consortium = contractual (II). Minority stake in partner = vertical agreement (III). Joint venture = equity (I).'},
+
+{id:'q311',t:'t4',yr:'2017',q:'Which type of cooperation agreement sits at the limits of integration into a single organisation?',
+ a:'A merger agreement.',
+ b:'Contractual agreements.',
+ c:'The joint venture.',
+ ans:'c',
+ expl:'The joint venture is the agreement closest to full integration: it creates a new entity with shared capital. A merger would already be total integration, not cooperation.'},
+
+{id:'q312',t:'t4',yr:'2019Jun',q:'Mundosenior is a UTE (temporary business association) formed by Globalia and Barceló for IMSERSO travel:',
+ a:'One of the characteristics of the UTE is that it is dissolved when the activity for which it was created ends.',
+ b:'This type of agreement is of an equity nature since a company with a separate legal personality is created.',
+ c:'Both previous answers are correct.',
+ ans:'a',
+ expl:'A UTE is of a CONTRACTUAL nature (not equity). It does not involve an exchange of shareholdings. It is dissolved at the end of the project.'},
+
+{id:'q313',t:'t4',yr:'2020',q:'The success of a strategic alliance:',
+ a:'Depends solely on whether or not the pursued objectives have been achieved.',
+ b:'Does not require any form of cultural fit, unlike mergers.',
+ c:'Is more likely if there is strategic fit.',
+ ans:'c',
+ expl:'The success of an alliance requires strategic fit (shared objectives and complementary needs), as well as cultural fit and stability of the agreement.'},
+
+{id:'q314',t:'t4',yr:'2020',q:'In 2013, Correos and Amazon collaborated: Correos delivers Amazon\'s products. Considering the competitive relationship between Correos and Amazon, the alliance is:',
+ a:'Vertical.',
+ b:'Horizontal complementary.',
+ c:'Horizontal competitive.',
+ ans:'a',
+ expl:'Correos and Amazon belong to different industries, in a customer-supplier relationship (Amazon subcontracts logistics). This is a vertical alliance.'},
+
+/* ── TOPIC 5 ── */
+{id:'q401',t:'t5',yr:'2016J',q:'Foreign direct investment (FDI) alone as an internationalisation strategy — what is its analogy with vertical integration?',
+ a:'Contractual systems.',
+ b:'FDI, provided the investment is made alone.',
+ c:'Export.',
+ ans:'b',
+ expl:'Solo FDI eliminates the need to deal with external companies, eliminating transaction costs, just as vertical integration does.'},
+
+{id:'q402',t:'t5',yr:'2016J',q:'Identify the TRUE statement. A company has used the joint growth route to develop its internationalisation strategy. What was necessarily its entry strategy?',
+ a:'FDI.',
+ b:'Contractual systems.',
+ c:'None of the above options is correct.',
+ ans:'a',
+ expl:'Joint growth (JV) always involves FDI: a jointly-owned company is created. It is an equity agreement = FDI.'},
+
+{id:'q403',t:'t5',yr:'2016J',q:'The tourist accommodation sector can be considered a global industry based on:',
+ a:'There being a large number of competitors worldwide.',
+ b:'The sector being present in practically all countries.',
+ c:'Tourist demand for hotel services showing certain similarities at a global scale.',
+ ans:'c',
+ expl:'A global industry is characterised by the homogeneity of demand at a global scale. Global presence and number of competitors alone do not determine the global nature of an industry.'},
+
+{id:'q404',t:'t5',yr:'2016J',q:'Identify the TRUE statement. A company uses the joint growth route to internationalise. What was necessarily its entry strategy?',
+ a:'FDI.',
+ b:'Contractual systems.',
+ c:'None of the above options is correct.',
+ ans:'a',
+ expl:'Joint growth is intermediate development (JV), which by its equity nature is always FDI.'},
+
+{id:'q405',t:'t5',yr:'2017',q:'Identify the FALSE statement about entry strategies in the presence of high transaction costs:',
+ a:'It is preferable to internalise those activities carried out internationally, even if it implies a greater resource commitment.',
+ b:'Methods of entry that imply a lower resource commitment to compensate for such costs will be preferable.',
+ c:'The only formula that eliminates such costs is to resort to FDI, although this is not always possible.',
+ ans:'b',
+ expl:'In the presence of high transaction costs, FDI (greater resource commitment) is preferable to eliminate those costs, not reduce commitment.'},
+
+{id:'q406',t:'t5',yr:'2019Jun',q:'There are multiple reasons why a company considers internationalisation. Which corresponds to the correct internal/external classification?',
+ a:'Internal: exploitation of resources and capabilities; external: reduction of overall risk.',
+ b:'Internal: following the customer; external: industry life cycle.',
+ c:'Internal: cost reduction; external: industry globalisation.',
+ ans:'c',
+ expl:'Cost reduction = internal reason. Industry globalisation = external reason. Following the customer and global risk reduction are external reasons.'},
+
+{id:'q407',t:'t5',yr:'2014',q:'What entry strategy would CHICLESA have used to enter Mexico, where it built and opened its own factory?',
+ a:'External development.',
+ b:'Foreign direct investment (FDI).',
+ c:'Both are correct.',
+ ans:'b',
+ expl:'CHICLESA created its own factory (internal development), which is a form of FDI. The entry strategy is FDI through internal development.'},
+
+{id:'q408',t:'t5',yr:'2014',q:'Regarding structural models of a multinational company, identify the correct association: 1. Single international division / 2. Multidivisional model / 3. Matrix model; with I. Low importance of international sales / II. High product diversity internationally / III. High importance of international sales.',
+ a:'1-III; 2-I; 3-II',
+ b:'1-I; 2-III; 3-II',
+ c:'1-III; 2-II; 3-I',
+ ans:'b',
+ expl:'Single international division = low importance of international sales. Multidivisional = high importance of international sales. Matrix = high international product diversity.'},
+
+{id:'q409',t:'t5',yr:'2015',q:'Regarding the management of a multinational company, identify the FALSE answer:',
+ a:'Expatriates tend to be used more when there are no major cultural differences.',
+ b:'Developing an international corporate culture can help overcome cultural differences.',
+ c:'Effectiveness in international performance may depend greatly on the organisational structure adopted.',
+ ans:'a',
+ expl:'Expatriates are used mainly when MAJOR cultural differences EXIST, to maintain control and transfer knowledge.'},
+
+{id:'q410',t:'t5',yr:'2017',q:'In multinationals where the link between the head office and national business units is limited to the transfer of dividends and profits, the need for complex integration mechanisms is:',
+ a:'Very high.',
+ b:'High.',
+ c:'Both options a) and b) are false.',
+ ans:'c',
+ expl:'When the link is limited to dividends, a MULTI-DOMESTIC strategy is followed. In this strategy the need for integration is LOW (autonomous subsidiaries).'},
+
+{id:'q411',t:'t5',yr:'2019Jul',q:'Identify the TRUE statement about strategies for competing internationally:',
+ a:'The four basic strategies are: global, multi-domestic, differentiation, and transnational.',
+ b:'The dimensions that determine how a company competes internationally are the pressures for cost reduction and the pressures for local adaptation.',
+ c:'The international competitive strategies of a multinational are two: global and multi-domestic.',
+ ans:'b',
+ expl:'The four strategies are global, multi-domestic, transnational, and international (not differentiation). The two key dimensions are cost pressures and local adaptation pressures.'},
+
+{id:'q412',t:'t5',yr:'2020',q:'Rolex is known as the fifth most valuable luxury brand in the world. Its prestige allows it to reduce cost pressures. Which international competitive strategy best fits?',
+ a:'Global strategy.',
+ b:'International strategy.',
+ c:'Multi-domestic strategy.',
+ ans:'b',
+ expl:'The international strategy uses the parent company\'s assets and capabilities to internationalise with little local adaptation. Rolex sells the same product everywhere without adapting.'},
+
+{id:'q413',t:'t5',yr:'2020',q:'High coordination needs and high organisational costs in international companies are associated with:',
+ a:'Multi-domestic strategies.',
+ b:'International strategies.',
+ c:'Transnational strategies.',
+ ans:'c',
+ expl:'The transnational strategy simultaneously seeks global efficiency and local adaptation, which requires high coordination and generates high organisational costs.'},
+
+{id:'q414',t:'t5',yr:'2019Jun',q:'The multidivisional model by geographic areas would be most appropriate for companies following a:',
+ a:'Global competitive strategy.',
+ b:'Multi-domestic competitive strategy.',
+ c:'Transnational competitive strategy.',
+ ans:'b',
+ expl:'The multi-domestic strategy implies local adaptation, requiring a geographic area organisation where each subsidiary manages its market independently.'},
+
+/* ── TOPIC 6 ── */
+{id:'q501',t:'t6',yr:'2016J',q:'The questions "is there fit between the strategy and the organisation?" and "does the company have the resources needed to implement the strategy?" are related to:',
+ a:'The suitability and feasibility criteria.',
+ b:'The feasibility and suitability criteria in that order.',
+ c:'The feasibility criterion.',
+ ans:'c',
+ expl:'Both questions concern FEASIBILITY: the capacity to implement (available resources and organisational fit for implementation).'},
+
+{id:'q502',t:'t6',yr:'2015',q:'The suitability of the time horizon of planned changes — with which evaluation and selection criterion is this related?',
+ a:'The suitability criterion.',
+ b:'The feasibility criterion.',
+ c:'The acceptability criterion.',
+ ans:'b',
+ expl:'The time horizon for implementation is part of the feasibility criterion (can the company carry out the strategy within the available timeframe?).'},
+
+{id:'q503',t:'t6',yr:'2016Jun',q:'Can the suitability, feasibility, and acceptability criteria be used to evaluate strategy after the fact (a posteriori)?',
+ a:'Yes.',
+ b:'No, they are only useful for prior (a priori) evaluation.',
+ c:'The suitability and feasibility criteria cannot, but acceptability can.',
+ ans:'a',
+ expl:'All three criteria can be used both in prior (a priori) evaluation and in subsequent (a posteriori) control to verify whether the implemented strategy remains valid.'},
+
+{id:'q504',t:'t6',yr:'2016J',q:'A company rejected a strategy because it would be unable to raise sufficient financing for its implementation within 1 year. Which criterion weighed most heavily?',
+ a:'Suitability.',
+ b:'Feasibility.',
+ c:'Acceptability.',
+ ans:'b',
+ expl:'Being unable to gather the necessary resources (financing) within the required timeframe is the FEASIBILITY criterion.'},
+
+{id:'q505',t:'t6',yr:'2015',q:'A company rejected the strategy of installing a factory abroad. Which of the following reasons can NEVER be true?',
+ a:'The strategy is not acceptable because it does not help the company adapt to its environment.',
+ b:'The strategy is not feasible because it is very risky.',
+ c:'The strategy is not suitable because it does not help the company adapt to its internal situation.',
+ ans:'a',
+ expl:'Failing to adapt to the environment means the strategy is not SUITABLE (not acceptable). Acceptability relates to risk and returns for stakeholders.'},
+
+{id:'q506',t:'t6',yr:'2019Jun',q:'A company analyses the reaction of local authorities (political risk) and the cultural clash with local workers. Which strategic evaluation criteria are being referred to?',
+ a:'Feasibility and suitability criteria.',
+ b:'Acceptability and feasibility criteria (in that order).',
+ c:'The suitability criterion.',
+ ans:'b',
+ expl:'Political risk = acceptability. Cultural clash with workers (capacity to implement with existing staff) = feasibility. In that order: acceptability first, feasibility second.'},
+
+{id:'q507',t:'t6',yr:'2019Jun',q:'Analysis of high country risk, the existence of tariffs, or the size of the local market. These factors refer to the criterion of:',
+ a:'Feasibility.',
+ b:'Acceptability.',
+ c:'Suitability.',
+ ans:'c',
+ expl:'Market size, tariffs, and external environmental opportunities/threats refer to SUITABILITY (coherence of the strategy with the external environment).'},
+
+{id:'q508',t:'t6',yr:'2014',q:'Identify the FALSE statement. Focusing exclusively on an economic-rational analysis of the situation could be counterproductive to strategic success because:',
+ a:'The strategy might not be feasible.',
+ b:'The political risk arising from stakeholders reacting negatively.',
+ c:'The need to incorporate non-rational or political aspects into the decision-making process.',
+ ans:'c',
+ expl:'Statement c) is FALSE because incorporating non-rational or political aspects IS precisely a reason not to rely solely on economic-rational analysis.'},
+
+{id:'q509',t:'t6',yr:'2020',q:'Acceptability, as a strategic evaluation criterion, measures:',
+ a:'Whether the strategy is profitable and creates value under the stated objectives.',
+ b:'The reactions of stakeholder groups to the strategy (political risk).',
+ c:'All of the proposed answers are correct.',
+ ans:'c',
+ expl:'Acceptability includes: profitability/value creation, acceptable risk, and stakeholder reactions. All three aspects are part of the same criterion.'},
+
+{id:'q510',t:'t6',yr:'2020',q:'The criterion that measures the level of strategic fit of the company is:',
+ a:'Feasibility, addressing consistency with resources and capabilities.',
+ b:'Suitability, addressing congruence between the strategy, mission, vision, objectives, and context.',
+ c:'Suitability, addressing consistency with resources and capabilities.',
+ ans:'b',
+ expl:'Suitability measures whether the strategy is congruent with the mission, vision, objectives, and context. Feasibility measures whether the necessary resources are available.'},
+
+{id:'q511',t:'t6',yr:'2016Jun',q:'According to the McKinsey 7-S framework, the main factors of strategic implementation are:',
+ a:'Organisational support includes planning and control systems and information systems.',
+ b:'Only internal factors can jeopardise strategy implementation.',
+ c:'The 6 factors are: structure, culture, HR management, management and leadership style, management systems, and resources and capabilities.',
+ ans:'c',
+ expl:'The McKinsey 7-S framework includes: strategy + 6 implementation factors (structure, systems, staff/HR, style/leadership, skills/resources, and shared values/culture).'},
+
+{id:'q512',t:'t6',yr:'2019Jul',q:'Must there be coherence between strategic formulation and implementation?',
+ a:'Yes, although good implementation of a poor strategy could lead to success by giving the organisation time to correct it.',
+ b:'No, there need not be congruence as they are distinct phases.',
+ c:'Yes, success can only be achieved through adequate strategy formulation and correct implementation of it.',
+ ans:'c',
+ expl:'Both formulation and implementation must be coordinated. Good implementation of a poor strategy may buy time to correct it, but does not guarantee success.'},
+
+{id:'q513',t:'t6',yr:'2020',q:'The necessary activities for strategic implementation are identified through:',
+ a:'None of the other answers is correct.',
+ b:'The McKinsey 7-S model, from which organisational support and administrative support systems will emerge.',
+ c:'Portfolio matrices.',
+ ans:'b',
+ expl:'The McKinsey 7-S model identifies implementation factors, divided into organisational support and administrative support systems.'},
+
+/* ── TOPIC 7 ── */
+{id:'q601',t:'t7',yr:'2016J',q:'The "by procedure" differentiation criterion for the primary organisational structure applies to:',
+ a:'The functional structure.',
+ b:'The divisional structure.',
+ c:'Neither of the two previous structure types.',
+ ans:'a',
+ expl:'The functional structure groups by PROCEDURE (manufacturing, marketing, etc.). The divisional structure groups by purpose (products, markets, geography).'},
+
+{id:'q602',t:'t7',yr:'2020',q:'Which primary organisational structure is based on purpose criteria?',
+ a:'Simple structure.',
+ b:'Divisional structure.',
+ c:'Functional structure.',
+ ans:'b',
+ expl:'The divisional structure uses purpose criteria: products, customers, geographic areas or markets.'},
+
+{id:'q603',t:'t7',yr:'2019Jun',q:'Identify the TRUE statement regarding the design of the primary organisational structure:',
+ a:'The functional structure uses purpose criteria; its main advantage is task specialisation and it is ill-suited for single-product companies.',
+ b:'The divisional structure is based on purpose criteria, is more decentralised than the functional structure, and may be suitable for diversified companies.',
+ c:'The functional structure uses procedure criteria, but its drawback is that it does not allow task specialisation.',
+ ans:'b',
+ expl:'The divisional structure uses purpose criteria, is more decentralised, and is suitable for diversified companies. The functional structure uses procedure criteria and DOES allow specialisation.'},
+
+{id:'q604',t:'t7',yr:'2015',q:'Match: A Matrix / B Divisional / C Simple / D Functional with I Primary structure / II Share scarce and valuable resources / III High centralisation / IV Central management handles strategic problems.',
+ a:'A-IV, B-III, C-I, D-II',
+ b:'A-II, B-IV, C-I, D-III',
+ c:'A-III, B-II, C-IV, D-III',
+ ans:'b',
+ expl:'Matrix = share scarce resources. Divisional = central management handles strategic problems. Simple = primary structure. Functional = high centralisation.'},
+
+{id:'q605',t:'t7',yr:'2015',q:'Which statement about organisational structure in the Strategic Management process is NOT correct?',
+ a:'According to Chandler, organisational structure is a fundamental element in strategy formulation.',
+ b:'Organisational structure determines the distribution of authority for strategic decision-making, which affects formulation.',
+ c:'Organisational structure is involved in the implementation stage as a fundamental element of organisational support.',
+ ans:'a',
+ expl:'According to Chandler, structure influences IMPLEMENTATION, not formulation. "Structure follows strategy."'},
+
+{id:'q606',t:'t7',yr:'2019Jul',q:'Does organisational structure play an important role in the success of a business strategy?',
+ a:'Yes. The structural change following a strategy change occurs instantaneously.',
+ b:'Yes. Chandler (1962) analysed the strategy-structure relationship, concluding that "structure follows strategy."',
+ c:'No. There is no truly decisive influence between the strategy to be implemented and the organisational structure.',
+ ans:'b',
+ expl:'Chandler established the premise "structure follows strategy." The change is NOT instantaneous, but follows the appearance of inefficiencies.'},
+
+{id:'q607',t:'t7',yr:'2016Jun',q:'Identify the TRUE statement about management and leadership styles:',
+ a:'For organisational success, the key is good "management" that deals with complexity.',
+ b:'For organisational success, the key is good "leadership" that deals with change.',
+ c:'Management and leadership styles can condition strategy formulation.',
+ ans:'c',
+ expl:'Both management (dealing with complexity) and leadership (dealing with change) are important and can condition strategy formulation.'},
+
+{id:'q608',t:'t7',yr:'2015',q:'A company in a highly dynamic sector will require above all:',
+ a:'Good management.',
+ b:'Greater leadership.',
+ c:'Both good management to deal with changes and good leadership to deal with complexity.',
+ ans:'b',
+ expl:'The leader deals with change; the manager deals with complexity. In a dynamic sector (many changes) leadership is above all required.'},
+
+{id:'q609',t:'t7',yr:'2019Jul',q:'On management and leadership in strategic implementation, identify the correct answer:',
+ a:'While management deals with change, leadership deals with complexity.',
+ b:'The leader is endowed with both formal and informal authority.',
+ c:'The manager influences actions and decisions through formal authority, while the leader can also influence attitudes and opinions.',
+ ans:'c',
+ expl:'Management deals with complexity and leadership deals with change (not the other way round). The leader has only informal authority. The manager influences through formal authority; the leader also influences attitudes and opinions.'},
+
+{id:'q610',t:'t7',yr:'2016J',q:'The fundamental decision in the performance evaluation system for people is:',
+ a:'Whether the system will be oriented towards hierarchical position or towards performance.',
+ b:'Whether the company should opt for a process-oriented or results-oriented system.',
+ c:'None of the above statements is correct.',
+ ans:'b',
+ expl:'The fundamental decision in performance evaluation is PROCESS (how it is done) vs. RESULT (what is achieved).'},
+
+{id:'q611',t:'t7',yr:'2019Jun',q:'When a company opts for the "buy" strategy within its HR policy:',
+ a:'It focuses on hiring staff at the entry level of the company.',
+ b:'Management development becomes an essential activity.',
+ c:'It tends to develop sporadic and informal development programmes.',
+ ans:'c',
+ expl:'The "buy" HR strategy consists of directly hiring qualified professionals from the market. Internal development programmes are sporadic and informal.'},
+
+{id:'q612',t:'t7',yr:'2016Jun',q:'Organisational culture can be understood as the result of the confluence of:',
+ a:'External, internal, and historical factors.',
+ b:'External, internal, and organisational factors.',
+ c:'External, internal, and strategy-culture congruence factors.',
+ ans:'a',
+ expl:'The three groups of factors shaping organisational culture are: external, internal, and historical factors.'},
+
+{id:'q613',t:'t7',yr:'2017',q:'When organisational culture needs to be modified, the contextual factors that CANNOT be altered are:',
+ a:'External factors.',
+ b:'Historical factors.',
+ c:'Internal factors.',
+ ans:'a',
+ expl:'External factors (general environment, industry, country) cannot be modified by the company. Historical and internal factors can be influenced.'},
+
+{id:'q614',t:'t7',yr:'2016J',q:'In a situation of unacceptable risk due to incompatibility between culture and strategy, which decision would be correct?',
+ a:'Ignore the culture, since performance will be determined by the strategy.',
+ b:'Attempt to change the culture to fit any strategy.',
+ c:'Change the strategy, unless it is necessary for the survival of the company.',
+ ans:'c',
+ expl:'If the strategy is not critical for survival, the strategy is changed (easier and quicker than changing culture). If it is critical, then an attempt to modify the culture would be necessary.'},
+
+{id:'q615',t:'t7',yr:'2017',q:'In a situation of unacceptable risk due to culture-strategy incompatibility, which decision would NOT be correct?',
+ a:'Attempting to change the culture to fit any strategy that is to be implemented.',
+ b:'Changing the strategy, unless it is necessary for survival.',
+ c:'Either of the two previous decisions would be wrong.',
+ ans:'a',
+ expl:'Changing culture to fit ANY strategy is an error: cultural change is slow, costly, and not always viable.'},
+
+{id:'q616',t:'t7',yr:'2015',q:'In which situation would it be easiest to modify an organisation\'s culture?',
+ a:'In a large multinational with few years of history.',
+ b:'In a small, century-old company.',
+ c:'In a company where no sub-cultures exist.',
+ ans:'c',
+ expl:'The absence of sub-cultures facilitates cultural change because there are no fragmented resistances. Large and very old companies have more deeply entrenched cultures.'},
+
+{id:'q617',t:'t7',yr:'2020',q:'Regarding organisational change:',
+ a:'It must take into account the possible emergence of resistance from some stakeholder groups.',
+ b:'It will be the consequence of a strategic change, related to the search for strategic and organisational fit.',
+ c:'All proposed answers are correct.',
+ ans:'c',
+ expl:'Organisational change implies stakeholder resistance and is related to strategic change to achieve organisational fit. Both statements are correct.'},
+
+/* ── TOPIC 8 ── */
+{id:'q701',t:'t8',yr:'2016J',q:'Can the charging of internal services provide a useful instrument for controlling discretionary expenditure centres?',
+ a:'Yes, regarding the use of resources, although not regarding service quality.',
+ b:'Yes, regarding service quality, although not regarding the use of resources.',
+ c:'None of the above statements is correct.',
+ ans:'a',
+ expl:'In the discretionary expenditure centre model, internal service charging helps control resource use (incentivises budget efficiency), but does not directly control quality.'},
+
+{id:'q702',t:'t8',yr:'2016Jun',q:'In internal service charging, incentives to save will be lower or non-existent if:',
+ a:'The buying unit is not evaluated or controlled in its expenditure.',
+ b:'There is no possibility of using savings to acquire other resources.',
+ c:'Both options a) and b) are correct.',
+ ans:'b',
+ expl:'The incentive to save exists when savings can be reinvested. If the buying unit cannot use savings to acquire other resources, there is no incentive to save.'},
+
+{id:'q703',t:'t8',yr:'2016Jun',q:'Identify the TRUE statement about strategic control:',
+ a:'The social audit consists of the analysis and evaluation of all areas affected by strategy implementation.',
+ b:'For internal service charging to be adequate control of discretionary expenditure centres, buying units must be able to use savings to acquire other resources.',
+ c:'Quantitative financial measures help identify the causes of negative overall performance.',
+ ans:'b',
+ expl:'For internal service charging to work as a control mechanism, the buying unit must be able to allocate savings to acquiring other resources (economic incentive).'},
+
+{id:'q704',t:'t8',yr:'2014',q:'The infrastructure (people, systems, and procedures of the organisation) in the Balanced Scorecard (BSC) is associated with:',
+ a:'The Customer perspective.',
+ b:'The Learning and Growth perspective.',
+ c:'The Internal Processes perspective.',
+ ans:'b',
+ expl:'People, systems, and procedures of the organisation are associated with the Learning and Growth perspective of the BSC.'},
+
+{id:'q705',t:'t8',yr:'2016J',q:'Match the types of strategic control: Strategy control (I) / Implementation control (II) with Prior/a priori control (A) / Present/ongoing control (B) / Results/a posteriori control (C):',
+ a:'I-C, II-A.',
+ b:'I-B, II-A.',
+ c:'I-A, II-B.',
+ ans:'c',
+ expl:'Strategy control is prior/a priori (evaluates the strategy BEFORE implementing it). Implementation control can only be ongoing or a posteriori. Correct combination: I-A, II-B.'},
+
+{id:'q706',t:'t8',yr:'2017',q:'Match: Strategy control (I) / Implementation control (II) with Prior/a priori control (a) / Present/ongoing control (b) / Results/a posteriori control (c):',
+ a:'I-C, II-A.',
+ b:'I-A, II-C.',
+ c:'I-B, II-A.',
+ ans:'b',
+ expl:'Strategy control = a priori (I-a). Implementation control = a posteriori (II-c). Correct combination: I-A, II-C.'},
+
+{id:'q707',t:'t8',yr:'2014',q:'Within strategic control, implementation control — which type of control is it NEVER associated with?',
+ a:'Ongoing/present control.',
+ b:'Prior/a priori control.',
+ c:'Results/a posteriori control.',
+ ans:'b',
+ expl:'Implementation control can only be ongoing (while it happens) or a posteriori. It cannot be a priori, as implementation has not yet begun.'},
+
+{id:'q708',t:'t8',yr:'2015',q:'In the Balanced Scorecard (BSC):',
+ a:'Indicators are the end goal.',
+ b:'Objectives are the means to measure indicators.',
+ c:'Indicators must be assigned targets.',
+ ans:'c',
+ expl:'In the BSC: OBJECTIVES are the end goal, INDICATORS are the means to measure them, and indicators are assigned TARGETS (specific values to be achieved).'},
+
+{id:'q709',t:'t8',yr:'2015',q:'Quantitative financial measures for evaluating implementation results:',
+ a:'Help identify the causes of negative overall performance.',
+ b:'Have nothing to do with quality management in the company.',
+ c:'Can encourage short-term actions.',
+ ans:'c',
+ expl:'Financial measures (ROI, profit, etc.) can encourage short-term actions at the expense of the long term. They do not help identify the causes of problems, only signal that something is wrong.'},
+
+{id:'q710',t:'t8',yr:'2019Jun',q:'What is the role of information system design in strategic control?',
+ a:'Yes, strategic control requires future-oriented, global, synthesising, qualitative, and aperiodic information that prioritises timeliness over accuracy.',
+ b:'No, only environmental monitoring systems providing quantitative information are important.',
+ c:'Option a) is correct. Additionally, new technologies facilitate the handling of large amounts of information: ERP systems, CRM, big data.',
+ ans:'c',
+ expl:'Both aspects are correct: the characteristics of information for strategic control and the role of current technologies (ERP, CRM, big data).'},
+
+{id:'q711',t:'t8',yr:'2019Jun',q:'Regarding models for internal control of organisational units:',
+ a:'In the revenue centre model, units have much autonomy to decide selling prices.',
+ b:'In the cost centre model, it is advisable to charge internal services to minimise the unit\'s total cost.',
+ c:'The transfer pricing mechanism can be useful for vertically integrated companies.',
+ ans:'c',
+ expl:'Transfer prices are used when units of a vertically integrated company provide services to each other. Revenue centres do NOT have price autonomy. Internal service charging is for discretionary expenditure centres.'},
+
+{id:'q712',t:'t8',yr:'2020',q:'Which internal control model would be most appropriate for a diversified holding company with a multidivisional structure?',
+ a:'Profit centre.',
+ b:'Revenue centre.',
+ c:'Cost centre.',
+ ans:'a',
+ expl:'A holding with a multidivisional structure grants great autonomy to its divisions, whose objective is to maximise profit. The profit centre model is the most appropriate.'},
+
+{id:'q713',t:'t8',yr:'2020',q:'The degree of autonomy of an SBU tends to be greater when:',
+ a:'The SBU is an organisational division.',
+ b:'The SBU follows a cost leadership strategy.',
+ c:'The SBU follows a product differentiation strategy.',
+ ans:'c',
+ expl:'SBUs with a differentiation strategy need greater autonomy to adapt their strategies. Autonomy is also greater in companies with unrelated diversification.'},
+
+{id:'q714',t:'t8',yr:'2017',q:'The internal control system for organisational units fundamentally depends on:',
+ a:'The corporate strategy.',
+ b:'The possibility of generating synergies.',
+ c:'The degree of autonomy of the units to be controlled.',
+ ans:'c',
+ expl:'The internal control model (cost, revenue, profit, discretionary expenditure, or investment centre) depends on the degree of autonomy of the unit.'},
+
+{id:'q715',t:'t8',yr:'2019Jun',q:'When does a "transfer pricing" problem arise?',
+ a:'In the establishment of internal service charging when units adopt the discretionary expenditure centre model.',
+ b:'In the application of the feasibility criterion to intangible resources.',
+ c:'Option a) is correct, but only when there is no monopoly in the provision of such services.',
+ ans:'c',
+ expl:'The transfer pricing problem arises in internal service charging for discretionary expenditure centres, ONLY when there is no monopoly (if there is competition, the market price can serve as a reference).'},
+
+{id:'q716',t:'t8',yr:'2019Jun',q:'Identify the TRUE statement about the design of the strategic control system. Its elements are:',
+ a:'Measurement of results, design of an adequate information system, and definition of internal control systems.',
+ b:'The development of a Balanced Scorecard, which allows results to be measured from an integrating perspective.',
+ c:'Implementation control (a posteriori) and strategy control (a priori).',
+ ans:'a',
+ expl:'The elements of the strategic control system are: measurement of results, design of the information system, and definition of internal control systems.'},
+
+{id:'q717',t:'t8',yr:'2019Jul',q:'Identify the FALSE statement about the Balanced Scorecard (BSC) as a control instrument:',
+ a:'It allows a global view of company performance.',
+ b:'It is a strategic analysis tool of a qualitative nature.',
+ c:'It includes future lines of action for the company.',
+ ans:'b',
+ expl:'The BSC is a STRATEGIC CONTROL tool (not a strategic analysis tool) and combines quantitative and qualitative measures — it is not purely qualitative.'},
+
+{id:'q718',t:'t8',yr:'2020',q:'Qualitative measures within the strategic control process:',
+ a:'Allow the measurement of the level of internal and external consistency, related to the feasibility criterion.',
+ b:'Allow the measurement of whether objectives are met within the expected period, related to the suitability criterion.',
+ c:'Allow the measurement of the level of risk associated with the strategy, related to the acceptability criterion.',
+ ans:'c',
+ expl:'Qualitative control measures assess risk (acceptability). Internal/external consistency relates to suitability. The time horizon relates to feasibility.'},
+
+{id:'q719',t:'t8',yr:'2020',q:'Strategic planning differs from formulation in that:',
+ a:'Planning is a tool of the implementation stage and constitutes a systematic activity; formulation is a more creative phase.',
+ b:'Planning is creative; formulation is a systematic phase.',
+ c:'Strategic planning does not overlap at all with formulation.',
+ ans:'a',
+ expl:'Strategic planning is systematic (implementation instrument) and formulation is more creative (decision-making process for strategies).'},
+
+/* ── 2021 EXAM ── */
+{id:'q800',t:'t2',yr:'2021',q:'The definition of the field of activity and its possible modifications constitute the central core of corporate strategy. But which strategic level is associated with how the head office intervenes and relates to the different businesses in the portfolio of a diversified company?',
+ a:'The functional strategy level.',
+ b:'Corporate-level strategy.',
+ c:'Business or competitive strategy level.',
+ ans:'b',
+ expl:'The central core of corporate strategy is the definition of the field of activity, but it must also establish how the head office intervenes and relates to the different businesses in the portfolio.'},
+
+{id:'q801',t:'t7',yr:'2021',q:'A merger between companies, necessary to guarantee their survival, requires adequate cultural integration for strategic success:',
+ a:'This "dramatic crisis" situation can favour cultural change if it is perceived as real by the members of the participating companies.',
+ b:'The way in which past crises have been resolved by the companies is a key factor for understanding how cultural values have been configured and how to change them.',
+ c:'All answers are correct.',
+ ans:'c',
+ expl:'Both the perception of the crisis and the track record of crisis resolution are key factors in cultural change management during mergers.'},
+
+{id:'q802',t:'t4',yr:'2021',q:'Identify the TRUE statement. Which type of cooperation agreement sits closest to the limits of integration into a single organisation?',
+ a:'Dyadic alliances, if they pursue corporate objectives and are of a horizontal competitive and contractual nature.',
+ b:'Long-term agreements with suppliers.',
+ c:'The joint venture.',
+ ans:'c',
+ expl:'Joint ventures and consortiums are those that sit at the limit of integration into a single organisation, due to their equity nature and the creation of a new entity.'},
+
+{id:'q803',t:'t8',yr:'2021',q:'In internal service charging, incentives to save on payments will be lower or non-existent if:',
+ a:'The service-buying unit is not evaluated or no form of expenditure control is exercised over it.',
+ b:'There is no possibility for the service-buying unit of using funds saved to acquire other resources.',
+ c:'The other two options are correct.',
+ ans:'b',
+ expl:'The buyer must be able to use savings to acquire other resources in order to have saving incentives. If they cannot reinvest savings, there is no point in saving.'},
+
+{id:'q804',t:'t5',yr:'2021',q:'A production company in the footwear sector has decided to relocate its heel manufacturing to a country with cheaper labour. This is an example of:',
+ a:'Outsourcing, motivated by the search for more efficient use of the company\'s internal resources and capabilities.',
+ b:'Outsourcing, motivated by the search for decisive resources for obtaining competitive advantages.',
+ c:'Offshoring, through which a multinational relocates its production activities from one country in which it operates to another.',
+ ans:'c',
+ expl:'Offshoring (delocalisation) occurs when a multinational relocates its production activities from one country to another. Outsourcing is synonymous with subcontracting.'},
+
+{id:'q805',t:'t4',yr:'2021',q:'In 2019, Atresmedia and Telefónica created a 50/50 company to produce fiction content: Buendía Estudios. Is this an equity agreement that allows Atresmedia to integrate vertically?',
+ a:'False, because vertical integration implies the internal development of the business to be integrated.',
+ b:'False, because it would be a process of unrelated diversification.',
+ c:'True.',
+ ans:'c',
+ expl:'Yes, it is an equity agreement (50/50 JV) and it allows Atresmedia to integrate vertically (it moves from distributing content to producing it, an earlier stage in the value chain).'},
+
+{id:'q806',t:'t1',yr:'2021',q:'The Vectalia group (present in urban transport, hospitality, parking, etc.) has created a biosecurity consultancy through a joint venture with the Labaqua group. This is:',
+ a:'A case of related diversification through external development.',
+ b:'A case of unrelated diversification through a cooperation agreement.',
+ c:'A case of unrelated diversification through internal development since a new company has been created.',
+ ans:'b',
+ expl:'Biosecurity is not related to Vectalia\'s core business (transport, hospitality...) = unrelated diversification. And it is done through a joint venture = cooperation agreement (intermediate development), NOT internal development.'},
+
+{id:'q807',t:'t3',yr:'2021',q:'Unicaja Banco will hold 59.5% of the resulting group from the merger with Liberbank (which will hold 40.5%), following the established share exchange ratio. Based on the reported information, it is clear that:',
+ a:'The merger between Unicaja Banco and Liberbank is clearly a merger by absorption.',
+ b:'Strangely enough, a cooperation agreement would be a better description than a merger.',
+ c:'The established share exchange ratio leads us to conclude that the merger is a pure merger.',
+ ans:'c',
+ expl:'For the merger to be a pure merger, both original companies would need to disappear and a new one to emerge. The share exchange ratio establishes that Liberbank shareholders receive new shares in the resulting company. It is not absorption (Liberbank does not disappear absorbed by Unicaja) but a pure merger with a new entity.'},
+
+{id:'q808',t:'t5',yr:'2021',q:'A foreign-capital company has used FDI as its main entry strategy into Spain. The development method, route, or form used would necessarily have been:',
+ a:'The cooperation/alliances route if the joint venture formula was used.',
+ b:'The external growth route if the company now has its own subsidiaries in Spain.',
+ c:'Neither of the other two statements is correct.',
+ ans:'a',
+ expl:'If FDI is carried out through a joint venture, the method is cooperation/alliances. Own subsidiaries are INTERNAL growth (not external). Option a) is true.'},
+
+{id:'q809',t:'t1',yr:'2021',q:'When Priceline (parent of Booking) vertically integrated by acquiring its technology supplier Buuteeq, one drawback is that:',
+ a:'Overall risk increases, even though vertical integration is a type of diversification strategy.',
+ b:'All answers are correct.',
+ c:'The company\'s organisational complexity increases.',
+ ans:'a',
+ expl:'Vertical integration DOES increase overall risk (by entering a new field of activity). And VI is indeed a particular case of diversification. Both parts of statement a) are true.'},
+
+{id:'q810',t:'t5',yr:'2021',q:'Beyond the idea of growing and creating value, what other argument — similar to that used to justify diversification, though more related to managers\' objectives — could justify the decision to internationalise activities?',
+ a:'The exploitation of resources and capabilities.',
+ b:'The need to achieve a minimum efficient scale in certain activities, difficult to achieve using only the domestic market.',
+ c:'The reduction of business risk.',
+ ans:'b',
+ expl:'The need for minimum efficient scale is a reason that, as with diversification, may be more linked to managers\' interests (in growth) than to shareholders\'.'},
+
+/* ── 2023 C3 EXAM ── */
+{id:'q900',t:'t1',yr:'2023-C3',q:'During the strategy formulation stage, is the formulation of strategic decisions about company development included?',
+ a:'Yes. Moreover, decisions related to development strategy are oriented towards value creation for the company as a whole.',
+ b:'Yes. These decisions only refer to the development directions that can be formulated in diversified companies.',
+ c:'No, aspects of company development are linked solely to the strategic implementation stage.',
+ ans:'a',
+ expl:'Yes, they are included in formulation. And development decisions apply to all companies (not just diversified ones) and are oriented towards value creation for the whole.'},
+
+{id:'q901',t:'t2',yr:'2023-C3',q:'According to Porter, the corporate centre can generate value with its corporate development decisions about portfolio composition by investing in new businesses:',
+ a:'That require a low initial investment.',
+ b:'In which the profitability of the main competitors is high.',
+ c:'That allow reinforcing the company\'s competitive advantage in its businesses.',
+ ans:'c',
+ expl:'According to Porter (and the matrix advantage theory), the corporate centre creates value when it invests in businesses that allow reinforcing the competitive advantage of the whole, not simply where profitability is high or little investment is required.'},
+
+{id:'q902',t:'t1',yr:'2023-C3',q:'Regarding the link between development directions and development methods, identify the FALSE answer:',
+ a:'The related diversification strategy can only be carried out through internal development, since the company must be able to share common resources to generate synergies.',
+ b:'Any development method can be used to carry out a diversification strategy.',
+ c:'When the vertical integration strategy is carried out through intermediate development or cooperation, this is considered an example of quasi-vertical integration.',
+ ans:'a',
+ expl:'FALSE: related diversification can be carried out through any method (internal, external, or cooperation). What it requires is that businesses share resources or capabilities, but the method for achieving that can be any.'},
+
+{id:'q903',t:'t4',yr:'2023-C3',q:'Identify the TRUE statement regarding joint ventures as a form of business cooperation:',
+ a:'It involves creating a new parent company.',
+ b:'It involves creating a mutual organisation without legal personality.',
+ c:'They can be constituted on equal terms (equal) or with one partner holding a larger stake in the new company\'s capital (majority).',
+ ans:'c',
+ expl:'Joint ventures create a new subsidiary company (not a parent) with its own legal personality, and can be equal (50/50) or majority (one partner with more than 50%).'},
+
+{id:'q904',t:'t6',yr:'2023-C3',q:'The organisational support of a company corresponds mainly to:',
+ a:'The intangible aspects that support management, such as culture or the value system.',
+ b:'The activities needed to prepare the company for adequate implementation.',
+ c:'Functional strategies.',
+ ans:'b',
+ expl:'Organisational support comprises the activities necessary to prepare the company for strategy implementation (structure, HR, culture, leadership), not just intangible aspects or functional strategies.'},
+
+{id:'q905',t:'t7',yr:'2023-C3',q:'Identify the TRUE statement. Horch Products Europe GmbH replaced its geographic structure with a new functional structure for all of Europe:',
+ a:'What occurred was a change at the level of the primary structure of that multinational company.',
+ b:'There was a shift from using a purpose criterion to using a procedure criterion.',
+ c:'The other two options are correct.',
+ ans:'c',
+ expl:'Both options are correct: it is a change of primary structure (fundamental organisational level), and there was a shift from purpose (geographic) to procedure (functional) criteria.'},
+
+{id:'q906',t:'t6',yr:'2023-C3',q:'Must there be coherence between the strategic formulation phase and the strategic implementation stage?',
+ a:'Yes, although if an adequate strategy has not been chosen, good implementation could lead to success as it enables correction.',
+ b:'No, there need not be congruence between formulation and implementation as they are distinct phases.',
+ c:'Yes, in fact, business success can only be achieved through the formulation of an adequate strategy and its correct implementation.',
+ ans:'c',
+ expl:'Formulation and implementation must be coordinated. Good implementation may buy time to correct a deficient strategy, but lasting success requires both to be done well.'},
+
+{id:'q907',t:'t2',yr:'2023-C3',q:'Identify the correct way to classify the reasons for diversification:',
+ a:'Reasons related to cost reduction (economies of scope) and reasons related to improving competitive position (generation of synergies).',
+ b:'Internal reasons such as reduction of overall risk; external reasons such as saturation of the traditional market; and other reasons such as image diversification.',
+ c:'Sharing resources (under-utilised or without usage limits) and transfer of knowledge or skills through core competencies.',
+ ans:'c',
+ expl:'The correct classification of diversification reasons is: (1) sharing resources (physical or intangible, under-utilised) and (2) transferring knowledge and skills (core competencies). The other options incorrectly mix criteria.'},
+
+{id:'q908',t:'t2',yr:'2023-C3',q:'Among the issues that the head office of a diversified company must consider in order to create value across businesses:',
+ a:'Competitive advantage occurs at the business level, so the matrix should give them full autonomy to define their own competitive strategy.',
+ b:'It is necessary to have a matrix advantage that affects not only business development but also how the company\'s portfolio is managed.',
+ c:'Both answers are correct.',
+ ans:'b',
+ expl:'The head office needs a "matrix advantage" that justifies its existence: it must manage the business portfolio in a way that creates more value than it destroys through its costs. Full autonomy does not guarantee corporate value creation.'},
+
+/* ── JUNE 2023 EXAM ── */
+{id:'q920',t:'t7',yr:'2023-Jun',q:'Identify the TRUE statement. Horch Products Europe GmbH replaced its previous geographic structure with a new functional structure for all of Europe. (June 2023)',
+ a:'What occurred was a change at the level of the primary structure of that multinational company.',
+ b:'There was a shift from using a purpose criterion to using a procedure criterion.',
+ c:'The other two options are correct.',
+ ans:'c',
+ expl:'Both statements are correct: it is a change of primary structure, and there was a shift from purpose (geographic) to procedure (functional) criteria.'},
+
+{id:'q921',t:'t6',yr:'2023-Jun',q:'Must there be coherence between the strategic formulation phase and the strategic implementation stage? (June 2023)',
+ a:'Yes, although if an adequate strategy has not been chosen, good implementation could lead to success as it enables correction.',
+ b:'No, there need not be congruence between both phases as they are distinct phases of the process.',
+ c:'Yes, business success can only be achieved through the formulation of an adequate strategy and its correct implementation.',
+ ans:'c',
+ expl:'Both phases must be coordinated to guarantee business success.'},
+
+{id:'q922',t:'t2',yr:'2023-Jun',q:'Identify the correct way to classify the reasons for diversification: (June 2023)',
+ a:'Reasons related to cost reduction (economies of scope) and reasons related to improving competitive position (synergy generation).',
+ b:'Internal reasons such as reduction of overall risk; external reasons such as market saturation; and other reasons such as image diversification.',
+ c:'Sharing resources (under-utilised or without usage limits) and transfer of knowledge or skills through core competencies.',
+ ans:'c',
+ expl:'The correct classification of reasons for diversification is: sharing resources and transferring knowledge/core competencies.'},
+
+{id:'q923',t:'t2',yr:'2023-Jun',q:'Among the issues that the head office of a diversified company must consider to create value: (June 2023)',
+ a:'Competitive advantage occurs at the business level, so the value-creation strategy should give these units full autonomy.',
+ b:'It is necessary to have a matrix advantage that affects not only business development but also how the portfolio is managed.',
+ c:'Both answers are correct.',
+ ans:'b',
+ expl:'The head office needs a matrix advantage that justifies its existence and enables it to create corporate value (not just grant autonomy to businesses).'},
+
+{id:'q924',t:'t7',yr:'2023-Jun',q:'On management and leadership in strategic implementation. Identify the TRUE answer: (June 2023)',
+ a:'While management deals with change, leadership deals with complexity.',
+ b:'The leader is endowed with both formal and informal authority.',
+ c:'The leader influences to achieve the voluntary collaboration of organisational members in achieving objectives.',
+ ans:'c',
+ expl:'Management deals with complexity and leadership deals with change (not the other way round). The leader has only informal authority (not formal). The leader influences attitudes and opinions and achieves voluntary collaboration, unlike the manager who acts through formal authority.'},
+
+{id:'q925',t:'t8',yr:'2023-Jun',q:'Regarding the Balanced Scorecard (BSC), identify the FALSE answer: (June 2023)',
+ a:'It is merely a catalogue of indicators, targets, objectives, and actions from four different perspectives.',
+ b:'The indicators in each dimension of the BSC form a series of cause-and-effect relationships captured in strategy maps.',
+ c:'It is part of the design of the company\'s strategic control system.',
+ ans:'a',
+ expl:'The BSC is NOT merely a catalogue: it is an integrating model that establishes cause-and-effect relationships between indicators (strategy maps) and aligns strategy with operations. Options b) and c) are correct.'},
+
+/* ── JULY 2020 ── */
+{id:'q720',t:'t5',yr:'2020-Jul',q:'Identify the INCORRECT statement regarding international competitive strategies:',
+ a:'The pure global strategy requires strong coordination by the parent company.',
+ b:'The multi-domestic strategy is usually carried out by acquiring local companies.',
+ c:'The pure global strategy is appropriate when there are restrictions on international trade.',
+ ans:'c',
+ expl:'INCORRECT: the pure global strategy is NOT appropriate when there are international trade restrictions, as these hinder global integration and standardisation. Restrictions favour the multi-domestic strategy.'},
+
+{id:'q721',t:'t4',yr:'2020-Jul',q:'Based on their nature, it is possible to identify the following types of cooperation agreements:',
+ a:'None correct.',
+ b:'Competitive and corporate.',
+ c:'Alliance networks, contractual, and equity.',
+ ans:'c',
+ expl:'By nature, cooperation agreements are classified as: contractual, equity, and inter-organisational networks (alliance networks). Competitive/corporate is a classification by strategic objective, not by nature.'},
+
+{id:'q722',t:'t2',yr:'2020-Jul',q:'Amazon Prime Video is a subscription service for audiovisual content. Amazon argues that thanks to this service, Prime users are more likely to renew their subscriptions. This is a diversification that exploits:',
+ a:'Financial synergies.',
+ b:'Productive synergies.',
+ c:'Commercial synergies.',
+ ans:'c',
+ expl:'The synergy exploited is COMMERCIAL: the video service strengthens the Prime subscription of the e-commerce business, sharing the customer base and distribution/marketing channels.'},
+
+{id:'q723',t:'t6',yr:'2020-Jul',q:'In the strategy evaluation and selection process, three criteria are evaluated. Identify the criterion used to determine the strategic fit between the context and the strategy defined by the company:',
+ a:'Acceptability.',
+ b:'Feasibility.',
+ c:'Suitability.',
+ ans:'c',
+ expl:'Suitability measures the coherence or strategic fit between the strategy and the context (external and internal environment, mission, and objectives).'},
+
+{id:'q724',t:'t4',yr:'2020-Jul',q:'Regarding the requirements for a strategic alliance to succeed:',
+ a:'None correct.',
+ b:'Success depends solely on whether or not the objectives pursued by the agreement have been achieved.',
+ c:'Strategic fit between the cooperating companies is necessary, but not so much cultural fit, since cultural clash is not as important as in a merger.',
+ ans:'a',
+ expl:'None is correct: success depends on achieved objectives BUT ALSO on the stability of the agreement and partner satisfaction. And cultural fit IS necessary in strategic alliances.'},
+
+{id:'q725',t:'t7',yr:'2020-Jul',q:'In which of the situations could it be easiest to modify the organisation\'s culture, without considering additional information?',
+ a:'Small company with a long business track record.',
+ b:'In a company where no organisational sub-cultures exist.',
+ c:'In a large multinational with a short business track record.',
+ ans:'b',
+ expl:'The absence of sub-cultures facilitates cultural change because there are no fragmented resistances or opposing group values.'},
+
+{id:'q726',t:'t4',yr:'2020-Jul',q:'Regarding equity agreements as an intermediate cooperation method, identify the CORRECT answer:',
+ a:'The franchise is one of the most widely used equity agreements for internationalisation.',
+ b:'In minority shareholdings, a company acquires a minority stake in another company\'s capital to support its business project.',
+ c:'We can distinguish 3 differentiated types of franchise: distribution, service, and industrial.',
+ ans:'c',
+ expl:'The three types of franchise are correct. The franchise is a CONTRACTUAL agreement (not equity). Minority shareholdings do not necessarily imply "supporting the project".'},
+
+{id:'q727',t:'t2',yr:'2020-Jul',q:'Regarding the management of diversified companies, identify the control model followed by those head offices whose primary objective is NOT the creation of value through the generation of synergies:',
+ a:'Strict strategic control.',
+ b:'Flexible strategic control.',
+ c:'Strict financial control.',
+ ans:'c',
+ expl:'The strict financial control model is the one followed by head offices whose objective is NOT to create value through synergies and interrelationships between businesses, but only through financial control and profitability objectives.'},
+
+{id:'q728',t:'t5',yr:'2020-Jul',q:'Regarding portfolio matrix techniques, identify the correct statement:',
+ a:'The size of the circles in the matrices determines the company\'s market share in each sector.',
+ b:'In the Arthur D. Little organic strategic matrix, sector attractiveness is measured by the phase of the life cycle.',
+ c:'In the BCG matrix, businesses called "cows" consume many resources.',
+ ans:'b',
+ expl:'In the Arthur D. Little organic matrix, sector attractiveness IS measured by the phase of the industry life cycle. "Cash cow" businesses generate resources (they do not consume them). Circle size represents the importance of the business within the company.'},
+
+{id:'q729',t:'t5',yr:'2020-Jul',q:'Regarding strategies for competing internationally:',
+ a:'The competitive strategies a multinational can follow are two: global and multi-domestic.',
+ b:'There are 4 basic international competitive strategies: global, multi-domestic, differentiation, and transnational.',
+ c:'The dimensions that determine how a company competes internationally are the pressures for cost reduction and the pressures for local adaptation.',
+ ans:'c',
+ expl:'There are four strategies: global, multi-domestic, transnational, and international (not "differentiation"). The two key dimensions are correct: cost pressures and local adaptation pressures.'},
+
+{id:'q730',t:'t2',yr:'2020-Jul',q:'Among the advantages of the financial control model in the strategic management of diversified companies is:',
+ a:'The promotion of maximum coordination and interrelation between SBUs.',
+ b:'The creation of a strong sense of shared purpose and commitment.',
+ c:'The fostering of high motivation among business managers, feeling strongly tied to the strategy chosen and its results.',
+ ans:'c',
+ expl:'High manager motivation is the advantage of financial control: having full autonomy and responsibility over results makes them very engaged. Options a) and b) are advantages of strategic planning.'},
+
+{id:'q731',t:'t1',yr:'2020-Jul',q:'Regarding vertical integration strategy, identify the INCORRECT answer:',
+ a:'A drawback of this strategy is that overall risk increases.',
+ b:'Outsourcing favours vertical disintegration processes.',
+ c:'Exit barriers for the integrated activity decrease.',
+ ans:'c',
+ expl:'INCORRECT: exit barriers INCREASE (not decrease) with vertical integration, because the company has more committed assets and it is harder to exit.'},
+
+{id:'q732',t:'t1',yr:'2020-Jul',q:'Indicate the development method from which not only does the company grow, but which also implies greater growth for the real economy as a whole:',
+ a:'External growth such as mergers or acquisitions.',
+ b:'Internal or organic growth.',
+ c:'Both are correct.',
+ ans:'b',
+ expl:'Internal or organic growth (new facilities, new employees, new capacity) generates real economic growth. External growth only transfers already-existing assets from one company to another.'},
+
+{id:'q733',t:'t8',yr:'2020-Jul',q:'Identify the INCORRECT answer regarding the Balanced Scorecard:',
+ a:'It includes future lines of action for the company.',
+ b:'It is a strategic analysis tool of a qualitative nature.',
+ c:'It allows a global view of company performance.',
+ ans:'b',
+ expl:'INCORRECT: the BSC is a STRATEGIC CONTROL tool (not a strategic analysis tool) and combines quantitative and qualitative measures simultaneously.'},
+
+{id:'q734',t:'t3',yr:'2020-Jul',q:'The purchase of a company financed, among other elements, through commitments on future results of that company is associated with the mechanism called:',
+ a:'Leveraged Buyout (LBO).',
+ b:'Joint Venture.',
+ c:'Public Takeover Bid (OPA).',
+ ans:'a',
+ expl:'An LBO (Leveraged Buyout) is a leveraged purchase in which part of the company acquisition is financed through debt and the future cash flows of the acquired company.'},
+
+{id:'q735',t:'t6',yr:'2020-Jul',q:'Regarding the strategy evaluation and selection process, a lack of organisational fit will primarily affect:',
+ a:'The feasibility of that strategy.',
+ b:'The acceptability of the strategy evaluated by stakeholders.',
+ c:'The suitability of the chosen strategy.',
+ ans:'a',
+ expl:'A lack of organisational fit (structure, culture, unprepared HR) affects FEASIBILITY: the company lacks the organisational capacity needed to implement the strategy.'},
+
+{id:'q736',t:'t4',yr:'2020-Jul',q:'Identify the different types of agreements we can refer to based on strategic objective:',
+ a:'Competitive and corporate.',
+ b:'Focused/concentrated, and complex.',
+ c:'Vertical and horizontal.',
+ ans:'a',
+ expl:'By strategic objective, agreements are classified as: competitive (improve competitive position) and corporate (develop the field of activity). Focused/complex is by activities involved; vertical/horizontal is by relationship between partners.'},
+
+{id:'q737',t:'t1',yr:'2020-Jul',q:'The vertical integration strategy is subject to the following risks:',
+ a:'Differential scaling: differences in the optimal scale of the different stages of the complete exploitation cycle.',
+ b:'Increase in industry exit barriers.',
+ c:'Both are correct.',
+ ans:'c',
+ expl:'Both are real risks of VI: differential scaling (inefficiency if optimal scales of stages differ) and increased exit barriers (more committed assets = harder to exit).'},
+
+{id:'q738',t:'t8',yr:'2020-Jul',q:'Identify the correct answer regarding the distinction between strategic formulation and strategic planning:',
+ a:'Both the decision-making process on new strategies and the decisions needed to implement them correspond to strategic planning.',
+ b:'Strategy formulation refers to the decision-making process on new strategies, while strategic planning focuses on the decisions needed to implement them and make them work.',
+ c:'Strategy formulation refers to the decisions needed to implement strategies, while strategic planning focuses on the decision-making process on new strategies.',
+ ans:'b',
+ expl:'Formulation = decision-making process on new strategies. Strategic planning = decisions needed to implement the chosen strategies (implementation instrument).'},
+
+{id:'q740',t:'t6',yr:'2020-Jul',q:'In the strategy evaluation and selection process, identify the criterion used to determine the strategic fit between the context and the strategy defined by the company:',
+ a:'Acceptability.',b:'Feasibility.',c:'Suitability.',
+ ans:'c',
+ expl:'Suitability measures the coherence or strategic fit between the strategy and the context (external and internal environment, mission, and objectives).'},
+
+{id:'q741',t:'t4',yr:'2020-Jul',q:'Regarding the requirements for a strategic alliance to succeed:',
+ a:'None correct.',
+ b:'Success depends solely on whether or not the objectives pursued by the agreement have been achieved.',
+ c:'Strategic fit between cooperating companies is necessary, but not so much cultural fit, since cultural clash is not as important as in a merger.',
+ ans:'a',
+ expl:'None is correct: success also depends on agreement stability and partner satisfaction. Cultural fit IS necessary in strategic alliances.'},
+
+{id:'q742',t:'t7',yr:'2020-Jul',q:'In which of the situations could it be easiest to modify the organisation\'s culture?',
+ a:'Small company with a long business track record.',
+ b:'In a company where no organisational sub-cultures exist.',
+ c:'In a large multinational with a short business track record.',
+ ans:'b',
+ expl:'The absence of sub-cultures facilitates cultural change because there are no fragmented resistances or opposing group values.'},
+
+{id:'q743',t:'t4',yr:'2020-Jul',q:'Regarding equity agreements as an intermediate cooperation method, identify the CORRECT answer:',
+ a:'The franchise is one of the most widely used equity agreements for internationalisation.',
+ b:'In minority shareholdings, a company acquires a minority stake in another company\'s capital to support its business project.',
+ c:'We can distinguish 3 differentiated types of franchise: distribution, service, and industrial.',
+ ans:'c',
+ expl:'The three franchise types are correct. The franchise is a CONTRACTUAL agreement (not equity). Minority shareholdings do not necessarily imply "supporting the project".'},
+
+{id:'q744',t:'t2',yr:'2020-Jul',q:'Identify the control model followed by those head offices whose primary objective is NOT value creation through synergy generation:',
+ a:'Strict strategic control.',b:'Flexible strategic control.',c:'Strict financial control.',
+ ans:'c',
+ expl:'The strict financial control model is followed by head offices whose objective is NOT to create value through synergies, but only through financial control and profitability objectives.'},
+
+{id:'q745',t:'t5',yr:'2020-Jul',q:'Regarding portfolio matrix techniques, identify the correct statement:',
+ a:'The size of the circles in the matrices determines the company\'s market share in each sector.',
+ b:'In the Arthur D. Little organic strategic matrix, sector attractiveness is measured by the life cycle phase.',
+ c:'In the BCG matrix, businesses called "cows" consume many resources.',
+ ans:'b',
+ expl:'In the Arthur D. Little organic matrix, sector attractiveness is measured by the life cycle phase. "Cash cow" businesses generate resources (do not consume them). Circle size represents importance of the business.'},
+
+{id:'q746',t:'t5',yr:'2020-Jul',q:'Regarding strategies for competing internationally:',
+ a:'The competitive strategies a multinational can follow are two: global and multi-domestic.',
+ b:'There are 4 basic international competitive strategies: global, multi-domestic, differentiation, and transnational.',
+ c:'The dimensions determining how a company competes internationally are pressures for cost reduction and pressures for local adaptation.',
+ ans:'c',
+ expl:'There are four strategies: global, multi-domestic, transnational, and international (not "differentiation"). The two key dimensions are correct.'},
+
+{id:'q747',t:'t2',yr:'2020-Jul',q:'Among the advantages of the financial control model in managing diversified companies:',
+ a:'The promotion of maximum coordination and interrelation between SBUs.',
+ b:'The creation of a strong sense of shared purpose and commitment.',
+ c:'The fostering of high motivation among business managers, feeling strongly tied to strategy and results.',
+ ans:'c',
+ expl:'High manager motivation is the advantage of financial control. Options a) and b) are advantages of strategic planning.'},
+
+{id:'q748',t:'t1',yr:'2020-Jul',q:'Regarding vertical integration strategy, identify the INCORRECT answer:',
+ a:'A drawback of this strategy is that overall risk increases.',
+ b:'Outsourcing favours vertical disintegration processes.',
+ c:'Exit barriers for the integrated activity decrease.',
+ ans:'c',
+ expl:'INCORRECT: exit barriers INCREASE (not decrease) with VI. The company has more committed assets and it is harder to exit.'},
+
+{id:'q749',t:'t1',yr:'2020-Jul',q:'Indicate the development method that implies not only growth for the company but also greater growth for the real economy:',
+ a:'External growth such as mergers or acquisitions.',
+ b:'Internal or organic growth.',
+ c:'Both are correct.',
+ ans:'b',
+ expl:'Internal or organic growth generates real economic growth. External growth only transfers already-existing assets.'},
+
+{id:'q750',t:'t8',yr:'2020-Jul',q:'Identify the INCORRECT answer regarding the Balanced Scorecard:',
+ a:'It includes future lines of action for the company.',
+ b:'It is a strategic analysis tool of a qualitative nature.',
+ c:'It allows a global view of company performance.',
+ ans:'b',
+ expl:'INCORRECT: the BSC is a STRATEGIC CONTROL tool (not strategic analysis) and combines quantitative and qualitative measures.'},
+
+{id:'q751',t:'t3',yr:'2020-Jul',q:'The purchase of a company financed through commitments on its future results is associated with the mechanism called:',
+ a:'Leveraged Buyout (LBO).',b:'Joint Venture.',c:'Public Takeover Bid.',
+ ans:'a',
+ expl:'An LBO is a leveraged purchase financed through debt and the future cash flows of the acquired company.'},
+
+{id:'q752',t:'t6',yr:'2020-Jul',q:'Regarding strategy evaluation and selection, a lack of organisational fit will primarily affect:',
+ a:'The feasibility of that strategy.',
+ b:'The acceptability of the strategy evaluated by stakeholders.',
+ c:'The suitability of the chosen strategy.',
+ ans:'a',
+ expl:'Lack of organisational fit (structure, culture, unprepared HR) affects FEASIBILITY.'},
+
+{id:'q753',t:'t4',yr:'2020-Jul',q:'Identify the different types of agreements based on strategic objective:',
+ a:'Competitive and corporate.',b:'Focused/concentrated, and complex.',c:'Vertical and horizontal.',
+ ans:'a',
+ expl:'By strategic objective: competitive (improve competitive position) and corporate (develop field of activity).'},
+
+{id:'q754',t:'t1',yr:'2020-Jul',q:'The vertical integration strategy is subject to the following risks:',
+ a:'Differential scaling: differences in the optimal scale of different stages of the complete exploitation cycle.',
+ b:'Increase in industry exit barriers.',
+ c:'Both are correct.',
+ ans:'c',
+ expl:'Both are real risks of VI: differential scaling and increased exit barriers.'},
+
+{id:'q755',t:'t3',yr:'2020-Jul',q:'In 2007, German giant TUI announced the merger of its tourism division with British travel company First Choice Holidays, creating TUI Travel. TUI kept its shipping division (Hapag-Lloyd) and its hotel subsidiary independent. This is an example of:',
+ a:'Merger by partial asset contribution.',b:'Merger by absorption.',c:'Segregation.',
+ ans:'a',
+ expl:'TUI contributes its tourism division (part of its assets) to the new company TUI Travel with First Choice, without TUI disappearing as a company. This is a merger by partial asset contribution.'},
+
+{id:'q756',t:'t2',yr:'2020-Jul',q:'Regarding portfolio matrices, the one whose dimensions are "degree of maturity" and "competitive position":',
+ a:'Allows measuring the attractiveness of an industry, as well as its globalisation factors.',
+ b:'Allows locating 3 zones in which each business can be placed, based on which its development will be promoted, abandoned, or selectively invested in.',
+ c:'Classifies company businesses into 4 types: cash cows, dogs, question marks, and stars.',
+ ans:'b',
+ expl:'The strategic organic matrix (Arthur D. Little) uses "degree of industry maturity" and "competitive position" and identifies 3 strategic zones: natural development, selective development, and abandonment.'},
+
+{id:'q757',t:'t5',yr:'2020-Jul',q:'Effectiveness in the international performance of a multinational may depend greatly on the organisational structure adopted:',
+ a:'The matrix structure is appropriate when barely any coordination and communication between company units is needed.',
+ b:'The international organisational structure depends on the type of international competitive strategy of the company.',
+ c:'The previous answer is not correct, since structure only depends on international product diversity and the relative importance of international sales.',
+ ans:'b',
+ expl:'Organisational structure follows international competitive strategy (Chandler). The matrix structure is used precisely WHEN a lot of coordination IS needed.'},
+
+{id:'q758',t:'t7',yr:'2020-Jul',q:'Among the different types of primary organisational structures, which one is NOT based on procedure criteria?',
+ a:'Matrix structure.',b:'Divisional structure.',c:'Functional structure.',
+ ans:'b',
+ expl:'The divisional structure is based on PURPOSE criteria (products, markets, geography), not procedure. The functional structure uses procedure criteria. The matrix structure combines both.'},
+
+/* ── JUNE 2020 ── */
+{id:'q760',t:'t8',yr:'2020-Jun',q:'The degree of autonomy of a Strategic Business Unit (SBU) tends to be greater when:',
+ a:'The SBU is an organisational division.',
+ b:'The SBU follows a cost leadership strategy.',
+ c:'The SBU follows a product differentiation strategy.',
+ ans:'c',
+ expl:'SBUs with a differentiation strategy need greater autonomy to adapt their strategies. Autonomy is also greater in companies with unrelated diversification.'},
+
+{id:'q761',t:'t8',yr:'2020-Jun',q:'Regarding internal control models for organisational units:',
+ a:'The transfer pricing mechanism can be useful for vertically integrated companies.',
+ b:'In the revenue centre model, units have much autonomy to decide selling prices.',
+ c:'In the cost centre model, internal services can be charged to minimise the total cost of the organisational unit.',
+ ans:'a',
+ expl:'Transfer prices are used when units of a vertically integrated company provide services to each other. Revenue centres do NOT have price autonomy. Internal service charging is for discretionary expenditure centres.'},
+
+{id:'q762',t:'t2',yr:'2020-Jun',q:'Regarding portfolio matrix techniques, identify the CORRECT statement:',
+ a:'In the strategic organic matrix, both axes are measured using simple variables.',
+ b:'In the BCG matrix, "star" businesses do not require heavy investment.',
+ c:'In the GE/McKinsey matrix, the shaded area of the circle measures the market share of each business in its industry.',
+ ans:'c',
+ expl:'The shaded area in the GE/McKinsey = market share. The strategic organic variables are complex. Star businesses DO require heavy investment.'},
+
+{id:'q763',t:'t5',yr:'2020-Jun',q:'In which situation is the use of expatriates as a coordination mechanism least important?',
+ a:'When the company follows a multi-domestic strategy.',
+ b:'When the company follows a global strategy.',
+ c:'When the company follows a transnational strategy.',
+ ans:'a',
+ expl:'In the multi-domestic strategy, subsidiaries adapt independently to each country\'s needs without following a common criterion. Expatriates are used less because central coordination is minimal.'},
+
+{id:'q764',t:'t8',yr:'2020-Jun',q:'Strategic planning differs from formulation in that:',
+ a:'Planning is a very useful tool within the implementation stage and constitutes a systematic activity, while formulation is a more creative phase.',
+ b:'Planning is a very useful tool within the implementation stage and constitutes a creative activity, while formulation is a systematic activity.',
+ c:'Strategic planning does not overlap at all with strategic formulation.',
+ ans:'a',
+ expl:'Strategic planning is systematic (implementation instrument) and formulation is more creative (decision-making process for strategies).'},
+
+{id:'q765',t:'t8',yr:'2020-Jun',q:'Which internal control model would be most appropriate for a diversified holding company with a multidivisional structure?',
+ a:'Profit centre.',b:'Revenue centre.',c:'Cost centre.',
+ ans:'a',
+ expl:'A holding with a multidivisional structure grants great autonomy to its divisions, whose objective is profit maximisation. The profit centre model is most appropriate.'},
+
+{id:'q766',t:'t5',yr:'2020-Jun',q:'Rolex SA is a company dedicated to the manufacture and distribution of luxury accessories. Its prestige allows it to reduce pressures on production and distribution costs. Which international competitive strategy type best fits?',
+ a:'Global strategy.',b:'International strategy.',c:'Multi-domestic strategy.',
+ ans:'b',
+ expl:'The international strategy uses the parent company\'s assets and capabilities with little local adaptation. Rolex sells the same product everywhere without adaptation.'},
+
+{id:'q767',t:'t2',yr:'2020-Jun',q:'Regarding the management of diversified companies, which of the basic management models is fundamentally based on the belief that SBUs know their own internal characteristics and the environment they face best, and can therefore make the best decisions?',
+ a:'The model developed by companies that seek maximum competitive advantage through ambitious long-term objectives and global strategies.',
+ b:'None of the other answers is correct.',
+ c:'The financial control model.',
+ ans:'c',
+ expl:'The financial control model: each SBU manages its own business autonomously. The head office\'s participation in strategic decisions is relatively low.'},
+
+{id:'q768',t:'t1',yr:'2020-Jun',q:'Conglomerate diversification is usually carried out through company acquisitions and mergers rather than internal investments. In these cases, external development favours:',
+ a:'The achievement of managers\' own objectives.',
+ b:'The reduction of the company\'s financial risk.',
+ c:'The generation of productive synergies and the reduction of operating costs.',
+ ans:'b',
+ expl:'External development in conglomerate diversification reduces the risk of entering a completely new activity for which the company probably does not have specific competencies.'},
+
+{id:'q769',t:'t7',yr:'2020-Jun',q:'One of the factors to consider when implementing the strategy is strategic leadership. Identify the correct answer:',
+ a:'Indeed, it is a key element within the definition of organisational support because the leader will have a greater capacity to deal with environmental changes.',
+ b:'All proposed answers are correct.',
+ c:'It would be advisable for both the management function and the leader\'s function to coincide in the same person, specifically in the manager.',
+ ans:'b',
+ expl:'All three options are correct: leadership is key in organisational support, it is advisable for management and leadership to coincide, and the leader has greater capacity to deal with change.'},
+
+{id:'q770',t:'t5',yr:'2020-Jun',q:'As an entry strategy to new countries, export is considered a good alternative when:',
+ a:'All proposed answers are correct.',
+ b:'The company does not have sufficient resources to manufacture abroad, and there is significant political risk in the destination country.',
+ c:'The company is small and has no international experience.',
+ ans:'a',
+ expl:'All reasons are valid for choosing export: lack of resources, political risk, small company without international experience. Export is the entry mode with the lowest resource commitment.'},
+
+{id:'q771',t:'t8',yr:'2020-Jun',q:'Discretionary expenditure centres:',
+ a:'In a company, relate to departments that provide services to other departments, working with a pre-set annual budget.',
+ b:'Are the optimal model of internal control for organisational units for companies with divisional structures by markets.',
+ c:'Are the primary recipients of normal income and cost flows, being autonomous in contracting new assets.',
+ ans:'a',
+ expl:'Discretionary expenditure centres are service departments with a pre-set budget (HR, R&D, marketing). They do not apply to divisional structures by markets (that is a profit centre). Those that autonomously contract assets are investment centres.'},
+
+{id:'q772',t:'t2',yr:'2020-Jun',q:'Managerial and financial synergies are two fundamental types of synergies in the development direction known as:',
+ a:'Vertical integration.',b:'Related diversification.',c:'Conglomerate diversification.',
+ ans:'c',
+ expl:'Managerial synergies (management team can manage any business) and financial synergies (risk reduction through diversified portfolio) are characteristic of conglomerate (unrelated) diversification.'},
+
+{id:'q773',t:'t7',yr:'2020-Jun',q:'When a company opts for the "buy" strategy within its HR policy:',
+ a:'It focuses on hiring staff at the company\'s entry level.',
+ b:'It tends to have informal and sporadic development programmes.',
+ c:'Management development becomes an essential activity.',
+ ans:'b',
+ expl:'The "buy" HR strategy involves directly hiring qualified professionals from the market. Internal development programmes are sporadic and informal.'},
+
+{id:'q774',t:'t5',yr:'2020-Jun',q:'Regarding the main risks associated with different development methods, internal development, unlike external development or alliances, presents lower:',
+ a:'Cultural risk.',b:'Market risk.',c:'Financial risk.',
+ ans:'a',
+ expl:'By doing everything internally, there is no cultural clash with other workers or companies, as would happen in external or intermediate development (alliances with other organisational cultures).'},
+
+{id:'q775',t:'t1',yr:'2020-Jun',q:'In the evolution of Borges Mediterranean Group, one of the most important milestones was the preparation and sale of olive oil, since for many years it had focused on the harvesting and marketing of nuts and bulk olives. This is an example of:',
+ a:'Backward vertical integration.',b:'Forward vertical integration.',c:'Total vertical integration.',
+ ans:'b',
+ expl:'Borges moves from being a supplier (harvesting bulk olives) to manufacturing and selling the final product (olive oil). It becomes a producer/manufacturer when previously it was simply a supplier: forward vertical integration.'},
+
+{id:'q776',t:'t4',yr:'2020-Jun',q:'Globalia announced a cooperation agreement with Talgo through a consortium formed together with an investment fund to win the AVE (high-speed rail) service, thereby entering the rail transport sector:',
+ a:'This cooperation agreement can be classified as complex, bilateral, horizontal, with corporate objectives and of an equity nature.',
+ b:'The agreement would be focused, bilateral, horizontal competitive, with competitive objectives and of a contractual nature.',
+ c:'The agreement would be multilateral, horizontal complementary, with corporate objectives and of a contractual nature.',
+ ans:'c',
+ expl:'Multilateral (Globalia, Talgo, and investment fund). Horizontal complementary (they do not compete with each other but complement each other). Corporate objectives (they want to diversify into rail). Contractual (consortium without share distribution).'},
+
+{id:'q777',t:'t4',yr:'2020-Jun',q:'Nestlé or Amazon describe their transport and logistics model including logistics operators (DHL, Correos, Seur) but controlling the entire logistics chain. Which type of alliance would they NOT maintain with logistics operators?',
+ a:'Subcontracting.',b:'Long-term contract.',c:'Licence.',
+ ans:'c',
+ expl:'Nestlé/Amazon would NOT maintain a licence with logistics operators because they control the entire process and do not intend to transfer their brands or business models to third parties.'},
+
+{id:'q778',t:'t3',yr:'2020-Jun',q:'In the last decade, different company concentration operations have taken place in media, such as those of Antena 3 and La Sexta (2011) or Telecinco and Cuatro (2009). In both cases we are dealing with a:',
+ a:'Conglomerate operation.',b:'Vertical operation.',c:'Horizontal operation.',
+ ans:'c',
+ expl:'Direct competitors (television media outlets) unite through mergers. This is a horizontal merger.'},
+
+{id:'q779',t:'t5',yr:'2020-Jun',q:'According to Chandler (1962), a strategic change will produce an organisational change, so "structure follows strategy." Identify the true answer:',
+ a:'Correct, although it should be noted that the influence between strategy and structure can be mutual.',
+ b:'Not correct since the expression "structure follows strategy" would not be the dominant relationship.',
+ c:'Correct, although a limitation of Chandler\'s model is that only competitive strategies were considered.',
+ ans:'a',
+ expl:'Chandler established that structure follows strategy, although currently it is recognised that the influence can be mutual. The real limitation is that only corporate strategies (not competitive ones) were considered.'},
+
+{id:'q780',t:'t3',yr:'2020-Jun',q:'Orange has announced the purchase of 67% of consultancy Business&Decision for €41.8 million, subject to regulatory approval. With this operation, Orange intends to reinforce the leadership of its "Orange Business Services" division. This is:',
+ a:'An acquisition.',b:'Unrelated diversification.',c:'Related diversification.',
+ ans:'a',
+ expl:'Orange purchases 67% of Business&Decision. This is an acquisition. Whether it is related or unrelated diversification is secondary; the development method is clearly an acquisition.'},
+
+{id:'q781',t:'t5',yr:'2020-Jun',q:'Regarding international companies, high coordination needs and high organisational costs are mostly associated with:',
+ a:'Multi-domestic strategies.',b:'International strategies.',c:'Transnational strategies.',
+ ans:'c',
+ expl:'The transnational strategy simultaneously seeks global efficiency and local adaptation, which requires high coordination and generates high organisational costs.'},
+
+{id:'q782',t:'t3',yr:'2020-Jun',q:'The purchase of airline Air Europa by Iberia at the end of 2019 was valued at one billion euros to be paid entirely in cash:',
+ a:'One advantage of this type of growth is that there are more financing possibilities, although this is not the case here.',
+ b:'One advantage of this type of growth is that it tends to be cheaper.',
+ c:'All proposed answers are correct.',
+ ans:'a',
+ expl:'External growth (acquisition) tends to have more financing possibilities (debt, shares, cash...) although in this specific case payment is entirely in cash. It is the MOST expensive type of growth.'},
+
+{id:'q783',t:'t6',yr:'2020-Jun',q:'Regarding the choice criteria within the implementation stage, the criterion that measures the level of strategic fit of the company is:',
+ a:'Feasibility, addressing consistency with resources and capabilities.',
+ b:'Suitability, addressing the existence of congruence between the strategy and mission, vision, objectives, and other context-related factors.',
+ c:'Suitability, addressing consistency with resources and capabilities.',
+ ans:'b',
+ expl:'Suitability measures whether the strategy is congruent with the mission, vision, objectives, and context. Feasibility measures whether the necessary resources are available.'},
+
+{id:'q784',t:'t7',yr:'2020-Jun',q:'Regarding organisational change:',
+ a:'It must take into account the possible emergence of resistance from some stakeholder groups in the company.',
+ b:'It will be the consequence of a strategic change, both related to the search for an adequate level of strategic and organisational fit.',
+ c:'All proposed answers are correct.',
+ ans:'c',
+ expl:'Organisational change implies stakeholder resistance and is related to strategic change to achieve organisational fit. Both statements are correct.'},
+
+{id:'q785',t:'t1',yr:'2020-Jun',q:'The development methods available to companies are divided into internal and external. Regarding external development, identify the correct answer:',
+ a:'It implies growth for the company, as well as, at the macroeconomic level, an increase in aggregate production and real investment.',
+ b:'It implies growth for the company, as well as, at the macroeconomic level, an increase in aggregate production but not in real investment.',
+ c:'It implies growth for the company. However, at the macroeconomic level, it does not imply an increase in aggregate production or real investment.',
+ ans:'c',
+ expl:'External development acquires already-existing capacities. Macroeconomically it is a transfer of ownership, not new production or new real investment.'},
+
+{id:'q786',t:'t6',yr:'2020-Jun',q:'Company J&J was determined to carry out a change in its strategy. However, the Covid-19 crisis has radically altered the economic situation. From the perspective of the strategy evaluation and selection process, this primarily affects:',
+ a:'The feasibility of the strategy.',b:'The acceptability of the strategy.',c:'The suitability of the strategy.',
+ ans:'c',
+ expl:'The Covid-19 crisis changes the external environment, which affects the SUITABILITY of the strategy (coherence with the environment).'},
+
+{id:'q787',t:'t7',yr:'2020-Jun',q:'Regarding the management of change in organisational culture (carried out in two stages: analysis and action). Identify the INCORRECT answer:',
+ a:'The process of managing cultural change in the organisation is slow and costly.',
+ b:'In the action stage, the company will take specific actions on the factors to act on, and these will be exclusively historical factors.',
+ c:'The analysis stage comprises identifying the current culture (through analysis of contextual factors) and the desired culture, in order to evaluate the existence of gaps between the two.',
+ ans:'b',
+ expl:'INCORRECT: in the action stage, values are modified through the development of new symbols, rituals, and stories. It acts not only on historical factors but also on internal ones.'},
+
+{id:'q788',t:'t5',yr:'2020-Jun',q:'Telefónica advocates the need to adopt an approach to compete internationally. "That is, not applying the same commercial formulas in all countries, but adapting to each market." Identify the correct option:',
+ a:'Multi-domestic.',b:'International.',c:'Global.',
+ ans:'a',
+ expl:'The multi-domestic strategy consists of adapting products and strategies to the specific needs of each local market independently.'},
+
+{id:'q789',t:'t4',yr:'2020-Jun',q:'The success of an alliance:',
+ a:'Depends solely on whether or not the objectives pursued by the agreement have been achieved.',
+ b:'Does not require any form of cultural fit, unlike mergers.',
+ c:'Is more likely if there is strategic fit.',
+ ans:'c',
+ expl:'The success of an alliance requires strategic fit (shared objectives and complementary needs), cultural fit, and agreement stability.'},
+
+{id:'q790',t:'t8',yr:'2020-Jun',q:'Among the problems in designing a good information system, the company must consider the breadth and depth of information needs. Regarding this:',
+ a:'If the level of impact of events is high and the company urgently needs a response, the company should carry out an in-depth analysis.',
+ b:'All proposed answers are correct.',
+ c:'If the level of impact of events is low and the company urgently needs a response, the company should carry out only monitoring.',
+ ans:'a',
+ expl:'When impact is high and a response is urgent, in-depth analysis is needed (reaction plans may also be made). Option b) is not correct because c) is incorrect: if impact is low, monitoring is done, but if urgency exists, analysis should come first.'},
+
+{id:'q791',t:'t4',yr:'2020-Jun',q:'In 2013, the collaboration between Correos and Amazon began, with the former delivering products sold by the latter. Considering the competitive relationship between Correos and Amazon, this is a:',
+ a:'Vertical alliance.',b:'Horizontal complementary alliance.',c:'Horizontal competitive alliance.',
+ ans:'a',
+ expl:'Correos and Amazon belong to different industries in a customer-supplier relationship (Amazon subcontracts logistics). This is a vertical alliance.'},
+
+{id:'q792',t:'t6',yr:'2020-Jun',q:'In the context of strategy evaluation and selection, a lack of specific knowledge for its implementation is associated with problems related to:',
+ a:'Strategy suitability.',b:'Strategy feasibility.',c:'Strategy acceptability.',
+ ans:'b',
+ expl:'A lack of specific knowledge (resources and capabilities) to implement the strategy affects FEASIBILITY.'},
+
+{id:'q793',t:'t8',yr:'2020-Jun',q:'Within the strategic control process, quantitative measures:',
+ a:'Can be based on indicators of different typologies, in addition to traditional financial indicators.',
+ b:'All proposed answers are correct.',
+ c:'Can be based on personalised indicator designs for each company.',
+ ans:'b',
+ expl:'All are correct: quantitative measures can use indicators of different typologies (financial and non-financial) and can be personalised for each company.'},
+
+{id:'q794',t:'t3',yr:'2020-Jun',q:'In 2012, the German Volkswagen Group completed the purchase of 50.1% of Porsche shares. This operation cost €4,460 million, but allowed the group a saving of over €1,000 million in taxes. In this case, the operation would be justified by:',
+ a:'Strategic reasons.',b:'Other factors.',c:'Economic efficiency reasons.',
+ ans:'c',
+ expl:'The tax saving is a reason of economic efficiency (tax exemptions or bonuses that increase the benefits of the acquisition).'},
+
+{id:'q795',t:'t5',yr:'2020-Jun',q:'Regarding international competitive strategies, companies following a transnational strategy are characterised by:',
+ a:'Their basic objective is to think globally and act locally, i.e., each national unit acts locally adapting to local needs while taking into account the objectives of the company as a whole.',
+ b:'They have a head office that tries to coordinate and maximally integrate the value chain activities carried out in the different countries where they are present.',
+ c:'The link between the head office and the different national business units is limited to the transfer of dividends and profits.',
+ ans:'a',
+ expl:'Transnational strategy: think global and act local. Each unit adapts locally but within the whole company\'s objectives. Option b) is global strategy. Option c) is multi-domestic strategy.'},
+
+{id:'q796',t:'t4',yr:'2020-Jun',q:'In an industrial franchise:',
+ a:'Rights are granted to manufacture and market products under certain conditions.',
+ b:'Rights to market products manufactured by the franchisee are granted.',
+ c:'A form of service delivery, the franchisor\'s prestige, and know-how are granted.',
+ ans:'a',
+ expl:'An industrial franchise grants rights to MANUFACTURE AND MARKET products under certain technical and commercial conditions. Option b) is a distribution franchise. Option c) is a service franchise.'},
+
+{id:'q797',t:'t6',yr:'2020-Jun',q:'The necessary activities of strategic implementation are identified through:',
+ a:'None of the other answers is correct.',
+ b:'The McKinsey 7-S model, from which two categories will emerge: organisational support and administrative support systems.',
+ c:'Portfolio matrices.',
+ ans:'b',
+ expl:'The McKinsey 7-S model identifies implementation factors, divided into organisational support and administrative support systems.'},
+
+{id:'q798',t:'t2',yr:'2020-Jun',q:'Choose the correct answer regarding the characteristics of a diversified company:',
+ a:'The form and intensity with which the head office uses its functions or instruments will determine the management model of the diversified company.',
+ b:'The managers of the corporate centre aim to create value for the diversified company, i.e., that the market value of the company equals the sum of its subsidiaries or divisions separately.',
+ c:'All proposed answers are correct.',
+ ans:'a',
+ expl:'The form and intensity of use of the head office\'s instruments determines the management model (strategic planning, strategic control, or financial control). The objective is to create value so that the company is worth MORE than the sum of its parts.'},
+
+{id:'q799',t:'t1',yr:'2020-Jun',q:'Among the main characteristics of portfolio restructuring, identify the correct answer:',
+ a:'It inevitably leads to a reduction in the size of the company.',
+ b:'It never involves a modification of the company\'s field of activity.',
+ c:'It may involve changes in the company\'s diversification strategy, both through business concentration strategies and through de-concentration strategies.',
+ ans:'c',
+ expl:'Restructuring can involve both concentration (mergers) and de-concentration (spin-offs), and may or may not reduce the company\'s size.'},
+
+{id:'q799b',t:'t4',yr:'2020-Jun',q:'A Saudi oil company reaches an agreement with a Qatari company through which they sign a contract for crude oil refining, guided mainly by cost reasons. What development method has the Saudi company resorted to?',
+ a:'Intermediate development through a Joint Venture.',
+ b:'External development.',
+ c:'Cooperation through subcontracting.',
+ ans:'c',
+ expl:'It is a contract (no new company is created, no shareholding exchange). The Saudi company subcontracts refining to the Qatari company. This is cooperation through subcontracting.'},
+
+{id:'q799c',t:'t6',yr:'2020-Jun',q:'Of the three criteria that allow us to choose the strategy, acceptability measures:',
+ a:'Whether the strategy is profitable and creates value under the stated objectives.',
+ b:'The reactions of stakeholder groups to the strategy (political risk).',
+ c:'All proposed answers are correct.',
+ ans:'c',
+ expl:'Acceptability includes: profitability/value creation, acceptable risk, and stakeholder reactions. All three are part of the same criterion.'},
+
+{id:'q799d',t:'t2',yr:'2020-Jun',q:'Business groups that follow management models similar to strategic control are called:',
+ a:'Corporations.',b:'Holdings.',c:'Franchises.',
+ ans:'a',
+ expl:'Corporations apply the strategic control model. Holdings follow the financial control model.'},
+
+{id:'q799e',t:'t7',yr:'2020-Jun',q:'A strong corporate culture can ……………. business success. Identify the correct answer:',
+ a:'Facilitate or hinder.',b:'Facilitate.',c:'Hinder.',
+ ans:'a',
+ expl:'A strong culture can facilitate success if it is congruent with the strategy to be implemented, or hinder it if not. It depends on its alignment with the strategy.'},
+
+{id:'q799f',t:'t8',yr:'2020-Jun',q:'Qualitative measures within the strategic control process:',
+ a:'Allow measuring the level of internal and external consistency, both related to the feasibility criterion considered in the strategy evaluation and selection stage.',
+ b:'Allow measuring whether objectives are met within the expected time period, related to the suitability criterion in the strategy evaluation and selection stage.',
+ c:'Allow measuring, among other aspects, the level of risk associated with the strategy, related to the acceptability criterion in the strategy evaluation and selection stage.',
+ ans:'c',
+ expl:'Qualitative control measures assess risk (related to acceptability). Internal/external consistency relates to suitability. The time horizon relates to feasibility.'},
+
+{id:'q799g',t:'t3',yr:'2020-Jun',q:'Regarding forms of financing company purchase processes:',
+ a:'An LBO (Leveraged Buyout) involves a share exchange between owners and managers.',
+ b:'An MBO (Management Buyout) reduces the conflict of interests between owners and managers.',
+ c:'An LBO (Leveraged Buyout) involves the issuance of bonds by the company making the purchase offer.',
+ ans:'b',
+ expl:'An MBO aligns interests by converting managers into owners. An LBO is financial leverage (debt), not a share exchange. An LBO does not involve the issuance of bonds by the acquiring company.'},
+
+{id:'q799h',t:'t2',yr:'2020-Jun',q:'Alicante-based company Pikolinos, mainly dedicated to manufacturing and distributing footwear, has expanded its business portfolio towards the manufacture and distribution of various fashion accessories. These new activities share distribution channels with the core business. Identify the development direction followed by Pikolinos:',
+ a:'Unrelated diversification.',b:'Related diversification.',c:'Expansion.',
+ ans:'b',
+ expl:'Pikolinos diversifies into fashion accessories (activity different from footwear) but shares distribution channels (commercial synergy). This is related diversification.'},
+
+{id:'q799i',t:'t7',yr:'2020-Jun',q:'Regarding primary organisational structures, which one is based on purpose criteria?',
+ a:'Simple structure.',b:'Divisional structure.',c:'Functional structure.',
+ ans:'b',
+ expl:'The divisional structure uses purpose criteria: products, customers, geographic areas, or markets.'},
+
+/* ── JUNE 2021 ── */
+{id:'q811',t:'t6',yr:'2021',q:'Regarding the strategy evaluation and selection process, when answering questions such as "is there fit or congruence between the strategy and the organisation in which it is to be implemented?" or "does the company have the resources and capabilities needed to develop the chosen strategy?" — with which strategic evaluation criterion(ia) is this related?',
+ a:'Feasibility and suitability criteria in that order.',
+ b:'Suitability and feasibility criteria in that order.',
+ c:'The feasibility criterion.',
+ ans:'c',
+ expl:'Both questions concern FEASIBILITY: whether there is organisational fit and whether the company has the resources to implement the strategy.'},
+
+{id:'q812',t:'t8',yr:'2021',q:'In particular, which of the following internal control models for organisational units is most frequently used in production departments?',
+ a:'The flexible strategic control model.',
+ b:'The strict financial control model, aiming to minimise the total cost of that organisational unit.',
+ c:'None of the other two options is correct.',
+ ans:'c',
+ expl:'Production departments use the COST CENTRE model (not strict financial control, which is for diversified companies). The correct option is none of the other two.'},
+
+{id:'q813',t:'t5',yr:'2021',q:'A company has used intermediate development to advance its internationalisation process and enter a country that maintains a high cultural distance from its country of origin. Could we venture to indicate what the entry strategy used by the company necessarily was?',
+ a:'Yes, FDI. This way, the company would be in an intermediate position regarding risk given the large cultural distance.',
+ b:'None of the other two options is correct.',
+ c:'No. It could have been FDI, as in such cases it would be preferable to other entry modes implying a greater resource commitment.',
+ ans:'b',
+ expl:'Intermediate development (cooperation/alliances) does not necessarily imply FDI. It can also be contractual systems (licence, franchise). Therefore, one cannot be sure it was necessarily FDI.'},
+
+{id:'q814',t:'t2',yr:'2021',q:'The PRISA group is a conglomerate of companies related to education, information, and entertainment. Currently grouped into 4 SBUs. However, a few years ago it was grouped differently with up to 8 SBUs. Identify the correct answer:',
+ a:'The PRISA group has adapted the definition of its SBUs over time to the strategic context.',
+ b:'All answers are correct.',
+ c:'The PRISA group has adapted the definition of its SBUs over time to its field of activity.',
+ ans:'b',
+ expl:'Both statements are correct: PRISA has adapted its SBUs to the strategic context (grouping activities with similar strategic context) and to its field of activity (grouping the different businesses in which it operates).'},
+
+{id:'q815',t:'t7',yr:'2021',q:'Company PETRUS is implementing a new corporate-level strategy and is asking what approach to adopt regarding HR and, particularly, the "make" or "buy" decision. Identify the correct answer:',
+ a:'None of the answers is correct.',
+ b:'The company could only opt for the "make" alternative, since this is a corporate strategy.',
+ c:'The company could only opt for the "buy" alternative, since this is a corporate strategy.',
+ ans:'a',
+ expl:'None is correct: the company can opt for either alternative (make or buy), regardless of whether the strategy is corporate. The decision depends on other factors such as the labour market and internal capabilities.'},
+
+{id:'q816',t:'t3',yr:'2021',q:'After much resistance, eBay decided at the end of 2014 to amputate the arm on which almost half its revenues depended. But before accepting that PayPal would become an independent company, there was a prolonged tug-of-war between John Donahue, eBay\'s CEO, and Carl Icahn, famous for other "break-ups", always with the same leitmotif, raising shareholder value:',
+ a:'The statement, despite eBay continuing its trajectory as a company, does not provide sufficient information for us to refer to one or another of the de-concentration modalities studied.',
+ b:'None of the other two statements is correct.',
+ c:'The "amputation" referred to in the statement is a clear example of a spin-off, since PayPal would have been spun off from eBay to become an independent company.',
+ ans:'a',
+ expl:'There is not enough information to determine if it is a segregation or spin-off. If eBay retains 100% of PayPal\'s participation, it is a segregation. If eBay shareholders receive PayPal shares, it is a spin-off. The statement does not specify this.'},
+
+{id:'q817',t:'t6',yr:'2021',q:'When a takeover bid fails due to rejection by major shareholders:',
+ a:'It is a clear example that the strategy was not feasible.',
+ b:'All answers are false since what is described would be related to lack of strategic fit.',
+ c:'It is a clear example that the strategy was not acceptable.',
+ ans:'c',
+ expl:'When stakeholders (in this case shareholders of the target company) reject a strategy, it is NOT ACCEPTABLE. Shareholders did not accept the strategy adopted.'},
+
+{id:'q818',t:'t4',yr:'2021',q:'Iberia airline and Pullmantur cruise operator have signed an agreement aimed at entering deeply into the Latin American market and increasing passenger volume to Europe. This agreement could be:',
+ a:'Bilateral, focused, horizontal competitive, competitive, and equity.',
+ b:'Bilateral, focused, horizontal complementary, corporate, and contractual.',
+ c:'Bilateral, focused, horizontal complementary, competitive, and equity.',
+ ans:'b',
+ expl:'Bilateral (two partners). Focused (one activity: travel marketing). Horizontal complementary (airline and cruises complement each other). Corporate (deeply entering the Latin American market is corporate: expansion and diversification). Contractual (no new company created, no shareholding exchange).'},
+
+{id:'q819',t:'t5',yr:'2021',q:'To mitigate the effects of the 2008 crisis, Lácteos García Baquero pursued internationalisation. Its range of cheeses comes from its factories in Zaragoza and is the same everywhere. In this case:',
+ a:'The international competitive strategy is global.',
+ b:'The entry mode in destination countries is export.',
+ c:'Both answers are correct.',
+ ans:'c',
+ expl:'Yes it is a global strategy (same offering in all countries) and yes it is export (the product comes from its factories in Zaragoza and is distributed to other countries).'},
+
+{id:'q820',t:'t1',yr:'2021',q:'Vega Scorza is a company from the Vega Baja del Segura area developing new lemon-based products: a citrus fruit with high production in the region. It has launched the first organic lemon liqueur and plans to launch a cosmetics line, a gummies line, and even a toothpaste with peel and other usable parts of the lemon:',
+ a:'We could say that the reason for this company\'s diversification is internal, based on the possession of resources capable of being used in new activities.',
+ b:'In this case, being unrelated diversification, economies of scope could not be obtained.',
+ c:'In this case, economies of scope could be obtained, but not synergies since there is no dominant logic between the businesses.',
+ ans:'a',
+ expl:'The reason for diversification is INTERNAL: possession of resources (the lemon and its derivatives) capable of being used in new activities. It is also related diversification (all businesses stem from the lemon).'},
+
+{id:'q821',t:'t2',yr:'2021',q:'Unilever is one of the main consumer goods companies. SBUs have a prominent role and enjoy some autonomy in the elaboration of strategic plans, which are supervised and approved from headquarters, relying on a strict strategic control model. In this case, Unilever\'s management model corresponds to:',
+ a:'Financial control.',b:'Strategic control.',c:'Strategic planning.',
+ ans:'b',
+ expl:'SBUs have autonomy to draw up strategic plans which are then supervised and approved by headquarters: this is STRATEGIC CONTROL (not strict financial control which only controls results, nor strategic planning which would be flexible planning).'},
+
+{id:'q822',t:'t7',yr:'2021',q:'Regarding the strategic management of human resources, the fundamental decision with respect to the performance measurement or evaluation system for people in the organisation is:',
+ a:'None of the above statements is correct.',
+ b:'Whether the company should opt for a process-oriented or results-oriented system.',
+ c:'Whether the system will be oriented towards the position held in the organisational hierarchy or towards the person\'s performance.',
+ ans:'b',
+ expl:'The fundamental decision in performance evaluation is PROCESS (how it is done) vs. RESULT (what is achieved).'},
+
+{id:'q823',t:'t3',yr:'2021',q:'In 2005, BAYER decided to put its blood products division up for sale and opted to constitute it as a legally independent company called TALECRIS. TALECRIS originated from a … of company BAYER:',
+ a:'Segregation.',b:'Spin-off.',c:'It depends on whether TALECRIS is sold or not.',
+ ans:'a',
+ expl:'BAYER contributes part of its assets (the blood products division) to a new independent company (TALECRIS), but BAYER continues to exist. This is a SEGREGATION. If BAYER had disappeared, it would be a spin-off.'},
+
+{id:'q824',t:'t7',yr:'2021',q:'Identify the TRUE statement. In January 2001, Electrolux Home Products Europe redesigned its organisational structure. The solution consisted of replacing the previous geographic structure with a new functional structure for all of Europe:',
+ a:'Among the various habitual criteria for dividing work, there would have been a shift from using a purpose criterion to using a procedure criterion.',
+ b:'In the case of Electrolux Home Products Europe, what occurred was a change at the level of the primary structure of that multinational company.',
+ c:'The other two options are correct.',
+ ans:'c',
+ expl:'Both are correct: it is a change of primary structure (fundamental organisational level), and there was a shift from purpose (geographic) to procedure (functional) criteria.'},
+
+{id:'q825',t:'t3',yr:'2021',q:'Identify the TRUE statement. In general, when a company makes a purchase or integration offer for another:',
+ a:'The market value of the target company tends to rise.',
+ b:'In the case of acquisitions, only the target company needs to be valued.',
+ c:'Spin-off operations respond, in most cases, to company restructuring processes.',
+ ans:'a',
+ expl:'When a takeover bid or purchase offer is launched, the price offered tends to be above the market value of the target company, so its share price tends to rise. In acquisitions, both companies are valued. Both spin-offs and segregations are de-concentration processes (not only spin-offs).'},
+
+{id:'q826',t:'t6',yr:'2021',q:'The sustainability criterion has recently emerged as a relevant aspect for:',
+ a:'Evaluating the consistency or suitability of strategies.',
+ b:'Measuring the acceptability of previously formulated strategies.',
+ c:'None of the other two statements is correct.',
+ ans:'b',
+ expl:'Sustainability (economic, ethical, environmental, and corporate social responsibility) emerges as a criterion for measuring the ACCEPTABILITY of strategies: is this strategy acceptable to stakeholders from a sustainability standpoint?'},
+
+{id:'q827',t:'t8',yr:'2021',q:'Within the elements of the strategic control system design, the social audit is associated with:',
+ a:'The design of an adequate information system.',
+ b:'The measurement of quantitative results.',
+ c:'The measurement of qualitative results.',
+ ans:'c',
+ expl:'The social audit is a QUALITATIVE results measurement tool: it evaluates the company\'s social, environmental, and ethical impact, aspects that cannot be measured in a purely quantitative way.'},
+
+{id:'q828',t:'t5',yr:'2021',q:'Beyond the idea of growing and creating value, what other argument — similar to that used for diversification, though more related to managers\' objectives — could serve to justify the decision to internationalise activities?',
+ a:'The exploitation of resources and capabilities.',
+ b:'The need to achieve a minimum efficient scale in certain activities, difficult to achieve using only the domestic market as a sales target.',
+ c:'The reduction of business risk.',
+ ans:'b',
+ expl:'Just as diversification may seek growth in the managers\' interest, internationalisation can be driven by the need to achieve a minimum efficient scale that the domestic market alone cannot provide.'},
+
+{id:'q829',t:'t7',yr:'2021',q:'A3Media is a business group with a presence in different businesses related to the world of communications. What type of structure would it be expected to have?',
+ a:'It would be expected to have a holding-type business group structure since it has many businesses.',
+ b:'Its management model for a diversified company would be expected to be financial control.',
+ c:'It would be expected to have a matrix-type business group structure.',
+ ans:'c',
+ expl:'Matrix-type companies (industrial corporation) are associated with related diversification. A3Media has businesses related to communications, which corresponds to a corporation/matrix company with strategic control model.'},
+
+{id:'q830',t:'t2',yr:'2021',q:'Regarding the management of diversified companies, which of the basic management models is fundamentally based on the belief that the different SBUs know their own internal characteristics and the environment they face best and can therefore make the best decisions?',
+ a:'The strategic planning model.',
+ b:'The management model developed by business groups that seek maximum competitive advantage through ambitious long-term objectives and global strategies.',
+ c:'None of the other statements is correct.',
+ ans:'c',
+ expl:'The model described is FINANCIAL CONTROL: SBUs have full autonomy to make their own decisions. Strategic planning implies more head office intervention.'},
+
+{id:'q831',t:'t6',yr:'2021',q:'The application of strategy evaluation criteria is perceived as a control tool that guarantees a strategy will be optimal:',
+ a:'In none of the cases could its success be assured.',
+ b:'Assuring its success a posteriori.',
+ c:'Assuring its success a priori.',
+ ans:'a',
+ expl:'Evaluation criteria (suitability, feasibility, acceptability) serve to evaluate the potential of the strategy, but in no case can they GUARANTEE its success. Unforeseen factors can cause even the best strategy to fail.'},
+
+{id:'q832',t:'t7',yr:'2021',q:'Salomon Brothers was a company renowned for a very individualistic and deeply-entrenched culture that promoted internal competition, initiative, and individual effort, but did not facilitate cooperation. After its integration into Citigroup, cultural integration problems were not slow to appear. In this case we can see that:',
+ a:'A strong culture can be a help or a hindrance to success in implementing a new strategy.',
+ b:'A weak culture poses a difficulty for success in strategy implementation.',
+ c:'Culture is a necessary and sufficient condition for success in implementing a new strategy.',
+ ans:'a',
+ expl:'A strong culture can FACILITATE implementation if it is coherent with the new strategy, or HINDER it if not (as in the case of Salomon Brothers/Citigroup where the individualistic culture clashed with the cooperation required).'},
+
+{id:'q833',t:'t4',yr:'2021',q:'GreenShoes has decided to divest one of its internal divisions responsible for manufacturing disposable packaging. From this moment on, GreenShoes will demand the manufacture of such packaging from PackageShoes, which will act as an independent company. What type of operation is being referred to?',
+ a:'Spin-off.',b:'Both answers are correct.',c:'Subcontracting.',
+ ans:'c',
+ expl:'GreenShoes outsources (subcontracts) the manufacture of packaging to an external independent company (PackageShoes). This is SUBCONTRACTING or cooperation. It is not a spin-off because the division does not become an independent company arising from GreenShoes\' assets.'},
+];
+
+// ═══════════════ STATE ═══════════════
+let filterTopic = 'all';
+let filterYear = 'all';
+let searchTerm = '';
+let mode = 'browse';
+let state = {};
+try { state = JSON.parse(localStorage.getItem('seii_en_state')||'{}'); } catch(e){}
+function save() { try{localStorage.setItem('seii_en_state',JSON.stringify(state));}catch(e){} }
+
+function filtered() {
+  return Q.filter(q => {
+    if(mode==='review' && !(state[q.id] && !state[q.id].correct)) return false;
+    if(filterTopic!=='all' && q.t!==filterTopic) return false;
+    if(filterYear!=='all' && !q.yr.includes(filterYear)) return false;
+    if(searchTerm) {
+      const txt=(q.q+q.a+q.b+q.c).toLowerCase();
+      if(!txt.includes(searchTerm)) return false;
+    }
+    return true;
+  });
+}
+
+function buildSidebar() {
+  const sb = document.getElementById('sidebar');
+  const all = Q.length;
+  let html = `<div class="sidebar-title">Topics</div>`;
+  html += `<button class="sitem ${filterTopic==='all'?'on':''}" onclick="setTopic('all')">
+    <span class="sdot" style="background:#888"></span>All <span class="scount">${all}</span></button>`;
+  T.forEach(t => {
+    const n = Q.filter(q=>q.t===t.id).length;
+    html += `<button class="sitem ${filterTopic===t.id?'on':''}" onclick="setTopic('${t.id}')">
+      <span class="sdot" style="background:${t.c}"></span>
+      <span style="flex:1">T${t.n}: ${t.title}</span>
+      <span class="scount">${n}</span></button>`;
+  });
+  sb.innerHTML = html;
+}
+
+function renderAll() {
+  buildSidebar();
+  const qs = filtered();
+  const area = document.getElementById('content');
+  if(!qs.length) {
+    area.innerHTML = `<div class="empty">${mode==='review'
+      ? '🎉 No mistakes in this filter! Change the filter or go back to "All".'
+      : 'No questions match this filter.'}</div>`;
+    updateStats(); return;
+  }
+  const groups = {};
+  qs.forEach(q => { if(!groups[q.t]) groups[q.t]=[]; groups[q.t].push(q); });
+  let html = '';
+  if(mode==='review') html += `<div class="review-banner">🔁 <strong>Mistake review mode</strong> — showing ${qs.length} question${qs.length!==1?'s':''} you got wrong. Try again.</div>`;
+  const done = qs.filter(q=>state[q.id]).length;
+  html += `<div class="progress-bar-wrap"><div class="progress-bar" style="width:${qs.length?Math.round(done/qs.length*100):0}%"></div></div>`;
+  T.forEach(t => {
+    if(!groups[t.id]) return;
+    const tqs = groups[t.id];
+    html += `<div class="topic-section">
+      <div class="topic-hdr">
+        <h2>Topic ${t.n}: ${t.title}</h2>
+        <span class="topic-badge" style="color:${t.c};background:${t.bg}">${tqs.length} questions</span>
+      </div>`;
+    tqs.forEach(q => html += renderCard(q));
+    html += `</div>`;
+  });
+  area.innerHTML = html;
+  updateStats();
+}
+
+function renderCard(q) {
+  const s = state[q.id];
+  const answered = !!s;
+  const yr = q.yr.replace('Jun',' Jun').replace('Jul',' Jul');
+  let opts = '';
+  ['a','b','c'].forEach(l => {
+    let cls = 'opt';
+    if(answered) {
+      cls += ' answered';
+      if(l===q.ans) cls += ' correct';
+      else if(s.ans===l) cls += ' wrong';
+    }
+    opts += `<div class="${cls}" onclick="pick('${q.id}','${l}')">
+      <span class="opt-letter">${l.toUpperCase()}</span>
+      <span class="opt-text">${q[l]}</span>
+    </div>`;
+  });
+  const explShow = answered ? ' show':'';
+  const resultIcon = answered ? (s.correct?'✅':'❌') : '';
+  return `<div class="qcard" id="card-${q.id}">
+    <div class="qcard-head">
+      <span class="qnum">#${q.id.replace('q','')}</span>
+      <span class="qtext">${q.q}</span>
+      <div class="ymeta">
+        <span class="ytag">${yr}</span>
+        ${resultIcon}
+      </div>
+    </div>
+    <div class="qcard-opts">${opts}</div>
+    <div class="expl${explShow}" id="expl-${q.id}">
+      <div class="expl-head">Explanation · correct answer: ${q.ans.toUpperCase()}</div>
+      ${q.expl}
+    </div>
+  </div>`;
+}
+
+function pick(qid, letter) {
+  if(state[qid]) return;
+  const q = Q.find(x=>x.id===qid);
+  state[qid] = {ans: letter, correct: letter===q.ans};
+  save();
+  const card = document.getElementById('card-'+qid);
+  card.querySelectorAll('.opt').forEach((el,i) => {
+    const l = ['a','b','c'][i];
+    el.classList.add('answered');
+    if(l===q.ans) el.classList.add('correct');
+    else if(l===letter) el.classList.add('wrong');
+  });
+  const expl = document.getElementById('expl-'+qid);
+  if(expl) expl.classList.add('show');
+  const meta = card.querySelector('.ymeta');
+  if(meta) {
+    const icon = document.createElement('span');
+    icon.textContent = letter===q.ans ? ' ✅' : ' ❌';
+    meta.appendChild(icon);
+  }
+  updateStats();
+}
+
+function updateStats() {
+  const all = Object.keys(state).length;
+  const ok = Object.values(state).filter(s=>s.correct).length;
+  const err = all - ok;
+  document.getElementById('sp-ok').textContent = ok;
+  document.getElementById('sp-tot').textContent = all;
+  document.getElementById('sp-err').textContent = err;
+  const ms = document.getElementById('mstat');
+  if(ms) {
+    const qs = filtered();
+    const done = qs.filter(q=>state[q.id]).length;
+    ms.innerHTML = `<strong>${done}</strong>/${qs.length} answered`;
+  }
+}
+
+function setTopic(t) { filterTopic=t; renderAll(); }
+function setYear(y) { filterYear=y; renderAll(); }
+function setMode(m) {
+  mode=m;
+  document.querySelectorAll('.mbtn[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
+  renderAll();
+}
+function resetAll() {
+  if(!confirm('Delete all answers and reset progress?')) return;
+  state={}; save(); renderAll();
+}
+
+document.querySelectorAll('.tab[data-year]').forEach(btn => {
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab[data-year]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+    setYear(btn.dataset.year);
+  });
+});
+document.getElementById('search').addEventListener('input', e=>{
+  searchTerm=e.target.value.toLowerCase().trim();
+  renderAll();
+});
+
+renderAll();
+updateStats();
+</script>
+</body>
+</html>
+HTMLEOF
+echo "Done"
